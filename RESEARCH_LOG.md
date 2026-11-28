@@ -36,3 +36,6 @@ For arbitrary multiplicities, divide the derivative polynomial at vertex i by on
 
 ## Entry 9 · A separate geometric result suitable for end-to-end checking
 Fix an occupied base line and an exterior marked point. If every cross-line contains a third marked point, these witnesses are distinct and lie off the base. Record the quantitative inequality, and formalize its strict pigeonhole consequence for actual real coordinate points. This route gives a concrete infinite family of cases covering even configurations with many even directions.
+
+## Entry 10 · Small-cardinality consequence
+If an ordinary-free n≤10 set existed, it would have at least three nonconcurrent even lines of size ≥4. Their union has at least 9 marked points. At n=9 every marked point belongs to 0 or 2 four-point lines by the pointwise count. The three-line union at equality has six points currently incident with only one four-point line. Analyze whether extra four-point lines can cover those points without violating the pair partition.
