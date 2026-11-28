@@ -94,3 +94,7 @@ The nine-vertex case has no capacity slack. Its five finite witnesses cover four
 ## Continuation, entry 29 · Check complete parallelism and local degree constraints
 
 The previous remote Lean build succeeded on d0bd205. Its octagon singleton theorem checks all thirteen finite points in the normalized chart. For eighteen points, record the opposite-edge pairing independently of whether each direction matches every vertex. The pointwise incidence equation is 2a+3b=17 for the numbers of three- and four-point lines through each point. Examine how these incidence conditions interact with missing projection levels in the octagon.
+
+## Continuation, entry 30 · A uniform bound
+
+The marked directions cover no short diagonal even when their pairings are incomplete. More generally the nesting order of their parallel chords bounds the sum of reciprocal boundary lengths. This suggests charging all short lengths at once, with a weight that a finite witness can supply only once. Develop the resulting bound for arbitrary k alongside the octagon proof.
