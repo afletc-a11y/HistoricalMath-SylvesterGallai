@@ -130,3 +130,7 @@ The support deficit measures ordinary spokes; the weighted uncovered chords meas
 ## Continuation, entry 38 · Seventy-two surviving nineteen-point assignments
 
 On commit afe6dfd the exhaustive search visited 44,961,585 nodes, retained 882,032 completely chord-covered assignments, and found 72 assignments with a partition of all remaining witness pairs. These counts use labeled directions and the checker's canonical witness ordering. The 72 are not counts of real configurations or isomorphism classes. Next test the projection levels forced by the strict interior position of a finite witness on each of its recorded chords.
+
+## Continuation, entry 39 · Stability of the two-color count
+
+An occasional collinear triple in a color class can be charged explicitly. The factor six is attained by a monochromatic line of three points. Check whether random balanced coloring automatically attains the resulting criterion. In an abstract system with exactly three points on every determined line it gives equality, so a general proof by this route needs information beyond constant pair multiplicity.

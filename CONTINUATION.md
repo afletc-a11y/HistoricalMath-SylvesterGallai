@@ -104,3 +104,13 @@ The nineteen-point incidence search retained 72 hull assignments admitting at le
 The checker iterates the pair partitions and residual-line groupings until finding one passing all four direction tests or exhausting them. Different directions may choose their level orders independently, an additional relaxation. The script also constructs a convex octagon and marked finite points with integer coordinates, derives all four level systems from the coordinates and checks that the order procedure accepts them. At each of eighteen and nineteen the positive control uses the appropriate number of finite marks. See the verification record for observed search counts.
 
 A size-independent coarse check follows from the short diagonals (N048). If h≥5, put m=⌊h/2⌋. At least ⌈h/2⌉ finite witnesses must cover short diagonals, since every short diagonal requires one, and any such witness covers at most two chords in total. All other witnesses can cover at most m. Hence C(h,2)≤m(n−h)−(m−2)⌈h/2⌉ in an ordinary-free configuration. At n=20 the harmonic bound rules out k≥5. Use a four-point base. For h=9 the supply is at most 4·11−2·5=34<36. For h=10 it is at most 5·10−3·5=35<45. Along with 8≤h≤10 this leaves exactly an octagon with eight finite nonvertices. At each hull vertex as many as five unused witnesses can now split into blocks of sizes two and three.
+
+## 11. Allowing monochromatic triples
+
+For an arbitrary coloring let T count unordered monochromatic collinear triples. With n,a,b,U,V as in §7,
+
+**8(U+V) ≥ n(n−4)+3(a−b)²+12V−24T.**
+
+Indeed let u,v be the color populations of a nonordinary determined line. For a color occurring w≥3 times, its same-color contribution w(w−1) is at most 6 C(w,3). A color occurring twice contributes two. If only one color occurs twice, the other color occurs at least once and the cross subtraction uv pays these two units. If both occur twice, uv=4 pays both contributions. All other small populations contribute zero. Thus the line contributes at most 6[C(u,3)+C(v,3)] to twice the number of like pairs minus the number of mixed pairs. Every monochromatic collinear triple belongs to exactly one determined line. Summing the bound and retaining the exact ordinary-line contributions proves the claim (N049). The coefficient six in the line estimate is attained on a monochromatic three-point line.
+
+In particular, even an imperfect two-coloring forces an ordinary line whenever 24T<n(n−4)+3(a−b)². For a set all of whose determined lines contain exactly three points, each line's estimate is an equality for either color pattern. Such abstract incidence data therefore give no strict improvement by recoloring alone. The real-order ingredient in the even-line argument of Part B is doing essential work in that regime.
