@@ -83,4 +83,28 @@ theorem seventeenCapacityEquality (e capacity short : ℤ) (he : e ≤ 1)
   · linarith
   constructor <;> linarith
 
+/-- If a point lies on q chords, and each has distance at least q,
+their total reciprocal weight is at most one. -/
+theorem finiteWitnessWeight {ι : Type*} (s : Finset ι) (distance : ι → ℝ)
+    (bound : ∀ i ∈ s, (s.card : ℝ) ≤ distance i) :
+    (∑ i ∈ s, 1 / distance i) ≤ 1 := by
+  classical
+  by_cases he : s = ∅
+  · simp [he]
+  have hc : 0 < s.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr he)
+  have hp : 0 < (s.card : ℝ) := by exact_mod_cast hc
+  calc
+    (∑ i ∈ s, 1 / distance i) ≤ ∑ _i ∈ s, 1 / (s.card : ℝ) :=
+      Finset.sum_le_sum (fun i hi => one_div_le_one_div_of_le hp (bound i hi))
+    _ = 1 := by simp [nsmul_eq_mul, ne_of_gt hp, one_div]
+
+/-- The even terms in the total demand remain after the directions are paid for.
+evenSum denotes twice the sum of reciprocals of even integers up to k. -/
+theorem harmonicDemand (n h k remaining total oddSum evenSum : ℝ)
+    (size : n = k + h + remaining) (edges : 2*k ≤ h)
+    (demand : 2*k*oddSum + k*evenSum - 1 ≤ total)
+    (supply : total ≤ 2*k*oddSum + remaining) :
+    3*k + k*evenSum - 1 ≤ n := by
+  linarith
+
 end HistoricalMath

@@ -51,3 +51,8 @@ elab "#research_deps " n:ident : command => do
 #research_deps HistoricalMath.shortDiagonalBudget
 #research_deps HistoricalMath.sixteenCapacityImpossible
 #research_deps HistoricalMath.seventeenCapacityEquality
+
+#print axioms HistoricalMath.finiteWitnessWeight
+#print axioms HistoricalMath.harmonicDemand
+#research_deps HistoricalMath.finiteWitnessWeight
+#research_deps HistoricalMath.harmonicDemand

@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '**.lean'
+      - 'scripts/eighteen.mjs'
       - 'lean-toolchain'
       - 'lake*.toml'
       - 'lake-manifest.json'
@@ -33,6 +34,12 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean SylvesterGallai/Audit.lean 2>&1 | tee verification/audit.log
+      - name: Exhaust the eighteen-point incidence patterns
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/eighteen.mjs | tee verification/eighteen-forward.log
+          node scripts/eighteen.mjs --reverse | tee verification/eighteen-reverse.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
