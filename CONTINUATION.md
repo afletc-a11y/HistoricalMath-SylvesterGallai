@@ -1,0 +1,72 @@
+# Short diagonals, reciprocal weights, and the cases through eighteen
+
+The human argument extends the ordinary-line conclusion from fifteen through seventeen points. Eighteen follows from the same geometric reductions and an exhaustive finite incidence calculation in §5. Section 6 gives a bound for arbitrary set sizes.
+
+## 1. A chord can have few companions through the same point
+
+Suppose that a finite noncollinear set of n marked points has no ordinary line. Choose a base line containing k marked points and use the explicit chart in [PROOF.md, parts G–H](PROOF.md). The k base points become marked directions. Let h be the number of vertices of the convex hull of the other points and r=n−k−h the number of finite nonvertices. The collinear-outsider case already has an ordinary line. We know h≥2k, 2h≤n+1, and n≥4k if k≥3. Some determined line has positive even size, necessarily at least four.
+
+Index the hull vertices cyclically. The distance d of a chord is the number of boundary edges on its shorter arc. Call the chords of distance two short diagonals. A finite nonvertex C on the line joining two vertices must lie on their segment. The hull meets that line in exactly the segment between those vertices, by extremality. If its distance is d, at most d vertex chords can pass through C. Each additional chord must meet the first in their relative interiors and must use a different vertex among the d−1 vertices on the shorter open arc. This includes the case of a point on a boundary edge, where d=1. In particular, a finite point on a short diagonal covers at most two chords altogether (N026).
+
+For each marked direction the two supporting lines of the hull are both edges by part G. Any other pair of vertices in that direction has one endpoint on each of the open chains between those edges. Both boundary arcs between its endpoints contain two vertices from a supporting edge. **No marked direction covers a short diagonal** (N037).
+
+When h=2k, the 2k supporting edges account for the whole boundary. Oriented counterclockwise, their directions occur in strictly cyclic order and occur in opposite pairs. The half-turn on the ordered edge directions is a fixed-point-free cyclic shift of order two, hence takes edge i to edge i+k (N034). Intermediate levels of a linear functional perpendicular to a marked direction increase strictly on each open chain from the lower support to the upper support. A pair must match equal levels across the chains. If the direction pairs all vertices, its matching is therefore the order-preserving bijection of the chains. For an edge with ends i,i+1 the resulting partner indices sum to 2i+1 modulo h (N027).
+
+## 2. Sixteen points and the equality at seventeen
+
+In both cases the previous bounds give a four-point base and h=8. At seventeen the additional possibility h=9 fails because eight witnesses covering at most four chords each cannot cover the 36 vertex pairs. The octagon has 28 vertex pairs and eight short diagonals. Give each of the four directions a baseline capacity of four. Give a finite nonvertex a baseline of three, except that a point pairing all eight vertices gets four. Part H proves that at most one such center exists. The deficit of a witness is its baseline minus the number of chords it actually covers. All deficits are nonnegative.
+
+Every short diagonal needs a finite witness. Each finite witness on one has capacity at most two and thus a deficit of at least one. It covers at most twice its deficit in short diagonals. Consequently total deficit is at least four, even allowing duplicated coverage of the same chord. At sixteen, the total baseline is at most 29 and the actual capacity is at least 28. These inequalities contradict each other (N028).
+
+At seventeen there are five finite nonvertices. Total baseline is at most 32. All inequalities are equalities. There is one perfect center, each direction pairs all eight vertices, and four other finite witnesses each cover exactly two short diagonals. Every chord is covered once. Write s_i for the chord v_i v_(i+2), with subscripts modulo eight. Distinct short diagonals meet in their interiors only for indices differing by one modulo eight. Pairing all of them therefore gives one of the two alternating matchings of this cycle. After rotating the vertex labels, the four witnesses are the intersections of (s₀,s₁), (s₂,s₃), (s₄,s₅), (s₆,s₇).
+
+## 3. The forced octagon has a singleton projection
+
+Let the perfect center be the origin. As proved in part H, it pairs opposite vertices in cyclic order. Write v_(i+4)=−λ_i v_i with λ_i>0. The opposite edge is parallel to v_(i+1)−v_i, and consecutive vertex vectors are independent. Comparing their two coefficients gives λ_i=λ_(i+1). Also λ_i λ_(i+4)=1, so every λ_i equals one.
+
+Take v₀=(1,0), v₁=(0,1) as the coordinate basis, and put v₂=(a,b), v₃=(c,d). The four remaining vertices are their negatives. The cyclic order gives a<0 and b>0. The full pairing in direction v₁−v₀ makes v₂+v₃ parallel to (−1,1), hence a+b+c+d=0. The full pairing in direction v₃−v₂ makes v₃−v₂ parallel to v₄−v₁=(−1,−1), so c−a=d−b. Solving gives v₃=(−b,−a). In direction v₂−v₁, the pair v₀,v₃ then gives b²−a²=1. With t=a+b, we have 0<t<1 since b>|a| and b−a=1/t>1. Thus a=(t−1/t)/2 and b=(t+1/t)/2.
+
+The intersection of s₀ and s₁ is C=(X,Y) with X=b(t−1)/2 and Y=b(t+1)/2. For example, substitute these coordinates into the two determinants for the lines v₀v₂ and v₁v₃ and use b²−a²=1. Their direction determinant is a²−b²−1=−2 up to the ordering of the factors, so the solution is unique. The intersection of s₂ and s₃ is D=(−Y,−X), as substitution into v₂v₄ and v₃v₅ verifies. Central symmetry gives the other two intersections −C and −D.
+
+Scale all finite points by 4t. The scaled C has coordinates ((t²+1)(t−1),(t²+1)(t+1)). The marked direction v₂−v₁ is proportional to (t+1,t−1), because (a,b−1)=(t−1)(t+1,t−1)/(2t). Evaluate the linear form (t+1)y−(t−1)x at each scaled point and subtract its value at scaled C. Direct expansion gives:
+
+| Other scaled finite points (labels before scaling) | Difference |
+|---|---|
+| v₀, v₃ | −4t²(t+1) |
+| v₁, v₂ | 4t²(1−t) |
+| v₄, v₇ | −4t(t²−t+2) |
+| v₅, v₆ | −4t(t²+t+2) |
+| 0, D, −D | −4t(t²+1) |
+| −C | −8t(t²+1) |
+
+Every value is nonzero for 0<t<1. The marked-direction line through C therefore meets exactly one finite marked point. Returning to the original chart gives a straight line through exactly C's preimage and the corresponding marked point on the base. This proves the seventeen-point case (N030–N031). Lean checks the singleton incidence for the normalized coordinates in Octagon.lean. The geometric reduction to those coordinates is proved here.
+
+## 4. Eighteen points have just one possible hull size
+
+A four-point base exists and the largest determined line has size four. At eighteen the hull has eight or nine vertices. If h=9 there are nine witnesses for 36 chords. Each must cover four chords. A finite nonvertex covering four cannot cover a short diagonal. The directions cannot cover a short diagonal either, by §1. This eliminates h=9 (N033). For h=8 the other marked points are four directions and six finite nonvertices.
+
+## 5. An exhaustive obstruction for the eighteen-point octagon
+
+Number the vertices 0,…,7 cyclically and the four directions by the indices i=0,…,3 of their first supporting edges. This labeling always exists by N034. For each witness, record exactly the set of hull-vertex pairs whose joining line contains that witness (for a direction, the parallel vertex chords).
+
+* A direction with support edge (i,i+1) also has (i+4,i+5). The two open chains in matching order are (i+2,i+3) and (i+7,i+6), with indices modulo eight. There are exactly six possible partial matchings: the empty one, any one of four pairs, or both order-matched pairs. Add the two supports in each case.
+* A finite witness meeting j≥2 chords is in their relative interiors. Viewed from it, the 2j participating vertices occur in their boundary order, and their rays are paired by the half-turn. Thus the matching pairs opposite positions in this subset. A witness meeting one chord is determined as a *mask* by its two endpoints, and one meeting none has the empty mask. Enumerating all even vertex subsets gives 128 masks. This permits more geometric patterns than those actually realizable.
+* Every chord needs one or two witnesses. With three witnesses it would contain five marks, already excluded. Two distinct witnesses can share at most one chord. Distinct directions share none. These are necessary tests even when the witnesses are collinear with additional marks.
+* At a vertex there are ten witnesses and seven hull chords. At least seven witnesses are used there. Each unused witness determines a line through the vertex containing no further hull vertex. That line needs at least two of the unused witnesses. Thus the unused set is empty or has size two or three, and in the latter cases all its members lie on a single line. It cannot contain two marked directions. These residual lines at different hull vertices are distinct. They are also distinct from all hull chords and from the base line.
+* Form blocks of witnesses known to lie on one line: the four directions on the base, the witnesses on each doubly covered chord, and each nonempty residual set. Distinct blocks come from distinct lines. Hence two witness labels cannot occur together in two blocks (N038).
+
+The finite search in [scripts/eighteen.mjs](scripts/eighteen.mjs) exhausts those necessary conditions. It iterates all four direction assignments. For the remaining six witnesses it branches on an uncovered chord, allowing every eligible mask containing it. Completeness follows by taking the first eligible such mask in any proposed completion. Only earlier candidates covering that same pivot can then be removed. Once coverage is complete, it similarly fills any remaining slots without a pivot. The chosen mask may recur whenever incidence permits, including empty masks and two witnesses on one chord. Pruning uses at most two short diagonals per finite witness and at most three arbitrary chords per finite witness with one possible exception covering four. Both bounds follow from §1 and part H. The pair-of-blocks test is applied after filling all six slots.
+
+Both traversal orders retain 181 direction assignments and reach 1,944 fully chord-covered assignments. None satisfies the residual incidence conditions. The two orders share the same implementation; they check order invariance. The code and recorded output make the finite calculation reproducible. Since every putative configuration gives an enumerated assignment, this proves the eighteen-point case by finite exhaustion (N039). The reduction and completeness argument are human proofs. This calculation runs in JavaScript and is separate from the Lean kernel checks.
+
+## 6. A uniform lower bound from reciprocal chord lengths
+
+Let H_j=1+1/2+⋯+1/j, with H₀=0. For **any** k-point base in an ordinary-free configuration, k≥2, we obtain
+
+**n ≥ 3k + k H_⌊k/2⌋ − 1.**
+
+Give a chord of cyclic distance d≤k the weight 1/d and all longer chords weight zero (N036). For each d≤k there are h such chords, except that when h=2k there are only h/2 chords of distance k. In the latter case the missing weight is (h/2)/k=1. Total demand is therefore at least 2k H_k−1 because h≥2k.
+
+A finite nonvertex on q>0 chords can supply at most one unit of weight. By §1 each of their distances is at least q. For a marked direction list its parallel vertex chords by increasing level of a perpendicular linear functional. For any chord, the boundary arc on its lower side contains the two distinct endpoints of every lower chord, and likewise on its upper side. Assign the chord to the side with shorter arc, breaking ties arbitrarily. If it has rank j among **all** its direction's chords counted from that side, its shorter arc has at least 2(j−1) internal vertices, giving distance at least 2j−1. On each side every rank occurs at most once. Consequently a direction contributes at most twice the sum of 1/i over the odd i≤k. This argument includes the two supporting edges and a possible tie between arc lengths.
+
+Every positive-weight chord needs a witness. With r=n−k−h finite witnesses and k directions, subtracting the directions' upper bound from the total demand gives r≥2k∑_{even i≤k}1/i−1=k H_⌊k/2⌋−1. Now add k+h≥3k. For k=20 the integer lower bound is n≥118. Thus a large collinear subset forces an ordinary line in configurations beyond the earlier linear range. A fixed small k still leaves arbitrarily large n unconstrained. No priority claim is made for the weighting method.

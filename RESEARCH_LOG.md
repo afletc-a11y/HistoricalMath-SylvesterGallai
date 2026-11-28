@@ -106,3 +106,7 @@ At eighteen points there are just three witnesses more than the seven required a
 ## Continuation, entry 32 · An empty discrete relaxation at eighteen
 
 An initial implementation eliminated every incidence pattern using only hull-chord coverage, finite concurrent chord order, parallel matchings, line multiplicity at most four and uniqueness of the line through two witnesses. No completion of the residual block system was necessary. Recheck against an implementation that changes pivot and candidate order; publish inclusion of true configurations in the search space as part of the proof.
+
+## Continuation, entry 33 · The obstruction that changes at nineteen
+
+The nine- and ten-vertex hulls fail by the short-diagonal and perfect-center counts. For an octagon the residual witnesses may split into two pairs at a vertex. The earlier rule placing all residual witnesses on one line cannot be carried forward. Test the possibility of pair disjointness while allowing all three partitions, and distinguish combinatorial completions from realizable point sets.
