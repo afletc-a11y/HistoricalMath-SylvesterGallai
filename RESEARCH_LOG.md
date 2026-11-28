@@ -98,3 +98,7 @@ The previous remote Lean build succeeded on d0bd205. Its octagon singleton theor
 ## Continuation, entry 30 · A uniform bound
 
 The marked directions cover no short diagonal even when their pairings are incomplete. More generally the nesting order of their parallel chords bounds the sum of reciprocal boundary lengths. This suggests charging all short lengths at once, with a weight that a finite witness can supply only once. Develop the resulting bound for arbitrary k alongside the octagon proof.
+
+## Continuation, entry 31 · Incidences omitted by the chord count
+
+At eighteen points there are just three witnesses more than the seven required at each hull vertex. The ones unused by hull chords must either be absent or meet at that vertex on a single line. This condition links different witnesses and all four projections. Check combinatorial feasibility before claiming another cardinality.
