@@ -87,3 +87,6 @@ Solving the parallelism identities gives b²−a²=1, with t=a+b∈(0,1). Direct
 
 ## Continuation, entry 27 · Eighteen-point residual
 At n=18 the earlier 4k bound forces maximal line size four, and the even-line lemma supplies a four-point base. The hull has 8 or 9 vertices. The nine-vertex case has 36 chords and nine witnesses, each carrying at most four. Equality would force every selected direction to pair eight of the nine vertices. The unpaired vertex still needs a finite marked partner along that direction, so the missing hull incidence is a new constraint beyond the chord total. The eight-vertex case has six finite nonvertices; its capacity is at most 35 versus 28 pairs and the short-diagonal bound leaves slack. Neither case is settled by the certificates currently proved.
+
+## Continuation, entry 28 · Resolve one eighteen-point branch
+The nine-vertex case has no capacity slack. Its five finite witnesses cover four chords each and hence no short diagonal. Each direction spends two of its four chords on boundary edges, leaving at most two short diagonals. Four directions cover at most eight of the nine short diagonals. This excludes the branch without a global theorem about the directions of short diagonals. The only remaining eighteen-point hull has eight vertices and six finite nonvertices.

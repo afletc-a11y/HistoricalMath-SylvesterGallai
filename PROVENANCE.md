@@ -133,3 +133,6 @@ N031. The parallelism equations in N030 give normalized vertices (1,0),(0,1),(a,
 
 ## Continuation, entry 27 · General even-hull inequality and the next boundary
 N032. For h=2m≥8 hull vertices, k marked directions, and r finite nonvertices, the total vertex-pair capacity is at most km+r(m−1)+1. A finite witness on a short diagonal loses at least m−3 from its baseline m−1; a complete direction matching covers none. For h=8 the exact local inequality is short≤2·deficit and selected directions actually satisfy short≤deficit. Combined with coverage of all eight short diagonals it gives 4k+3r≥31, hence 3n+k≥55 when h=8. Registered as a generalization of N028; finite proof below, no literature priority claimed.
+
+## Continuation, entry 28 · The nine-vertex hull cannot occur at eighteen
+N033. At n=18,h=9,k=4 the chord count forces all nine witnesses to cover four chords. Finite witnesses therefore cover no short diagonal by N026. Each of the four marked directions already covers its two supporting edges and can cover at most two further chords. Thus at most eight short diagonals are covered, against nine. Dependencies H003,N019,N026. Registered before proof is added; confidence high; novelty unverified.
