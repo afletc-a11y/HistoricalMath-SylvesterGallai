@@ -1,0 +1,41 @@
+name: Lean verification
+on:
+  push:
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lake*.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          use-mathlib-cache: 'true'
+          build: 'false'
+      - name: Build all mathematical modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification
+          lake env lean --version | tee verification/toolchain.log
+          lake build 2>&1 | tee verification/build.log
+      - name: Check dependency and axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean SylvesterGallai/Audit.lean 2>&1 | tee verification/audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-verification-${{ github.sha }}
+          path: verification/
+          if-no-files-found: warn

@@ -15,3 +15,6 @@ Use an explicit coordinate formulation with nonzero line normal. Test the compil
 
 ## Entry 2 · A test case from the moving ordinates
 An odd-length block reverses positions of the same parity. With alternating initial colors, such a block of length 2r+1 contains r(r+1) unlike pairs and r² like pairs. The excess is r. Compare the sum of these excesses with the excess over the full list. Even blocks of size at least four obstruct the direct induction on alternation. Treat the sweep as suspect until its structural provenance is cleared.
+
+## Entry 3 · Global consequence of the odd-block calculation
+At a fixed point, all other points are partitioned by incident lines. If every occupied line has odd size then n is odd. A sign given by the derivative of the product of the moving ordinates supplies a fixed alternating coloring at each coincidence without tracking a permutation history. For n=2m+1 the total excess of unlike over like pairs is m. Counting all pairs gives Σ r(2r+1)=nm, while Σr=m. Every occupied line would therefore have to contain all n points. This proves existence of an even line, including for configurations with arbitrary odd multiplicities. It leaves even sizes four and above.

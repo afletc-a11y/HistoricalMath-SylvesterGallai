@@ -1,0 +1,23 @@
+import SylvesterGallai.Main
+import Lean.Util.CollectAxioms
+import Lean.Elab.Command
+
+open Lean Elab Command
+
+#print axioms HistoricalMath.oddBlockExcess
+#print axioms HistoricalMath.properBlockDeficit
+
+/-- Print the actual checked constant closure traversed by Lean's axiom collector. -/
+elab "#research_deps " n:ident : command => do
+  let root := n.getId
+  unless (← getEnv).contains root do throwError "unknown declaration {root}"
+  let env ← getEnv
+  let (_, st) := ((CollectAxioms.collect root).run env).run {}
+  let names := (st.visited.toList.map toString).mergeSort
+  logInfo m!"DEPENDENCIES {root}\n{String.intercalate "\n" names}"
+  for ax in st.axioms do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "unexpected axiom {ax} in {root}"
+
+#research_deps HistoricalMath.oddBlockExcess
+#research_deps HistoricalMath.properBlockDeficit
