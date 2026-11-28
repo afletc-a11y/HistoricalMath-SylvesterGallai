@@ -18,3 +18,6 @@ An odd-length block reverses positions of the same parity. With alternating init
 
 ## Entry 3 · Global consequence of the odd-block calculation
 At a fixed point, all other points are partitioned by incident lines. If every occupied line has odd size then n is odd. A sign given by the derivative of the product of the moving ordinates supplies a fixed alternating coloring at each coincidence without tracking a permutation history. For n=2m+1 the total excess of unlike over like pairs is m. Counting all pairs gives Σ r(2r+1)=nm, while Σr=m. Every occupied line would therefore have to contain all n points. This proves existence of an even line, including for configurations with arbitrary odd multiplicities. It leaves even sizes four and above.
+
+## Entry 4 · Return to interpolation
+Investigate rational functions of the pair slopes weighted by reciprocal abscissa differences, and signed moment relations that might detect double incidences even in the presence of four-point lines. The independent obstruction from Entry 3 is retained. The initial remote build and arithmetic axiom audit succeeded on commit 00edf62d6aeee3edcc48365b0a4476bf97e53fdf, run 46130139129.
