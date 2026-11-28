@@ -72,3 +72,6 @@ In the eight-vertex case there are four directions and four finite nonvertices. 
 
 ## Entry 22 · Why swapping points and determined lines fails
 Dualizing the points produces n lines, but dualizing all determined lines produces many additional marked points. The property “each pair of marked points has a third on its line” changes into a condition only on intersections of original lines. Applying the same rich-base bound to all dual vertices would require an ordinary-free hypothesis for every pair of these new vertices, which has not been shown. No dual-degree bound is used. Stop this route; it also approaches the excluded arrangement family.
+
+## Continuation, entry 23 · Audit and the first new invariant
+Re-read the checked-in handoff and the complete hull/chord proof at main 1da603f. The earlier capacity ignores how close the endpoints of a chord are around the hull. A chord skipping a single vertex can share an interior crossing with at most one other chord through the same marked point. Record N026 before counting these short chords. In parallel, inspect the equality cases for a direction pairing every hull vertex (N027), including the actual cyclic pairing.
