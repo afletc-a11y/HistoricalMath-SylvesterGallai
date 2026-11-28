@@ -43,3 +43,8 @@ N015. Under the hypothesis of no ordinary line, N014 bounds every k by (n−1)/2
 
 ## Entry 10 · The nine-point test gives a third-stage counting argument
 N016. In an ordinary-free configuration of size 9 or 10 all determined lines have size 3 or 4, by N014. Take three nonconcurrent even lines (N009). Their union contains ≥9 marked points, and for n=9 the only possible pattern is their three marked pairwise intersections plus two further points on each side. Use the pointwise equation 2a(P)+3b(P)=n−1 for the numbers of incident triple and quadruple lines. For n=10 it forces b(P) odd. Counting off a fixed four-point line and its perfect or near-perfect spoke matchings may distinguish the remaining configurations. Newly introduced finite case argument, depends on N006,N009,N014,H003; status under investigation, provenance uncertain.
+
+N016 established informally for both sizes; see PROOF.md E. In particular the pencil obstruction is essential to the stated ten-point argument. No classification of small incidence geometries was imported.
+
+## Entry 12 · A general disjoint-pairs bound
+N017. Count all pairs of exterior points used together on a spoke of a base line of size k. If M=n−k, each base point partitions the M outsiders into groups on its spokes, each of size ≥2 in an ordinary-free set. Groups based at different base points cannot consume the same pair of outsiders. Now M odd forces a group of at least three in every partition. This is a potential strict improvement on N014 and may also handle n=11. Dependencies H001,H003,N014. Preliminary status on entry, no priority claim.

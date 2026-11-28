@@ -39,3 +39,14 @@ Let a determined base L contain k points of an n-point set. Fix a marked apex P 
 ## 4. Constructions for independent use
 
 The fixed derivative signs of B give an alternating coloring under a one-direction hypothesis. The coloring obstruction A is a weighted equality criterion for any system where each pair belongs to a unique block; geometric order only supplies balanced color counts in each block. The exact sharp conclusion of the abstract count is R(k_L)=R(n) on every block. The two-point-exterior-line argument above explains the last geometric step. The determinant identity underlying the Lean witness injection is a coordinate proof of uniqueness of a line through two different points.
+
+### E. At most ten points (N015–N016)
+A hypothetical ordinary-free noncollinear set has at least three even lines by B–C, each of size at least four. Three distinct lines together contain at least 4+4+4−3=9 marked points because each pair can overlap in at most one point. This rules out n≤8.
+
+For n=9 or 10, D bounds every determined line by floor((n−1)/2)=4, so every determined line has size 3 or 4. At any point P let a(P), b(P) count its incident 3- and 4-point lines. Partitioning the other points about P gives 2a(P)+3b(P)=n−1.
+
+For n=9 the three chosen four-point lines exhaust S. A fourth line meets their union in at most three points, so these are all the four-point lines. Any one of them contains a point P on neither of the others. Then b(P)=1, contradicting 2a(P)+3b(P)=8.
+
+For n=10, b(P) is 1 or 3. If b(P)=3, partition the other nine points into three groups of three on the three four-point lines through P. Any other four-point line would miss P and could contain at most one point from each group. There is no such line. All even lines would then pass through P, contradicting C under the ordinary-free hypothesis. Hence b(P)=1 for every P. Counting incidences with the four-point lines gives 10=4 times their number, impossible.
+
+These are complete proofs of the target for n≤10. They do not assume a classification of small configurations.

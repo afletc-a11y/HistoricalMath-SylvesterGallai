@@ -39,3 +39,9 @@ Fix an occupied base line and an exterior marked point. If every cross-line cont
 
 ## Entry 10 · Small-cardinality consequence
 If an ordinary-free n≤10 set existed, it would have at least three nonconcurrent even lines of size ≥4. Their union has at least 9 marked points. At n=9 every marked point belongs to 0 or 2 four-point lines by the pointwise count. The three-line union at equality has six points currently incident with only one four-point line. Analyze whether extra four-point lines can cover those points without violating the pair partition.
+
+## Entry 11 · Nine and ten settled
+At nine, three four-point lines exhaust the set. Any other line has at most one point per side, so a fourth four-point line is impossible. A side point away from its two intersections must then lie on just one four-point line, in conflict with its local parity. At ten, a point on three four-point lines exhausts the set by its spokes and forces a concurrent pencil of even lines. Otherwise all points are on exactly one four-point line, incompatible with divisibility by four. Both arguments are detailed in PROOF.md.
+
+## Entry 12 · Pair capacity outside a base
+Each outside pair determines at most one base point. The sum of pair counts within the spoke groups at a base point is at least M/2 when M is even and (M+3)/2 when M is odd. Compare with the capacity M(M−1)/2; investigate a near-extremal base in an eleven-point set.
