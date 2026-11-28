@@ -11,3 +11,9 @@ This is a partial result of the counterfactual experiment. Its external original
 | Cardinality ≤15 | Combine one even line from the sign argument with the hull/chord bound, or use the separate 9/10 point counts. | A consequence for a classical theorem. Any judgment here is about method, not the statement's priority. |
 
 The familiar minimum-positive-distance descent and the projective arrangement face count were eliminated before pursuit. A dual-degree attempt was stopped when its hypothesis failed. The experiment rules preclude consulting later solutions to settle resemblance; the research record provides the comparison details for independent reviewers.
+
+## Continuation assessment
+
+The short-diagonal method depends on the alternation of endpoints of two crossing chords in a convex polygon. Reciprocal boundary length measures how many such chords one point can cover. Accumulating these weights across marked directions yields a harmonic sum. Convex-polygon blocking sets, direction estimates, and weighted chord counts are obvious areas for the independent auditors to compare. This possible structural overlap has not been cleared. The seventeen-point coordinate computation and the small finite enumerations use the resulting necessary conditions.
+
+The quadratic two-class count rests on a simple tally of the three allowed large-line color populations. Its defect extension charges monochromatic triples. Both should be treated as elementary counting identities with unknown prior occurrences. The cubic and line-cover results are applications of the established lemmas. The logarithmic growth comes from a finite harmonic sum; its use of order and rational arithmetic is pre-cutoff in substance. None of these observations answers the separate priority question. No modern treatments of the target were consulted in the continuation.

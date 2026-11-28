@@ -35,3 +35,16 @@ The mathematical source modules import explicit real, finite-set, ordered sum, d
 ## Scope of the audit
 
 The machine traversal includes both types and proofs and follows the recursor/inductive conventions of Lean v4.19.0's CollectAxioms.collect. A second command prints conventional axiom reports. The check rejects every axiom outside propext, Classical.choice and Quot.sound. The checked closures are available verbatim in the verification artifact. The source-level review considered every geometric step and the named substantive imported lemmas. No one has individually classified every transitive constant for historical provenance. A declaration whose statement is the full target has not been proved, and therefore has no final-theorem proof closure.
+
+## Continuation
+
+| Result | Mathematical inputs | Formal or computational coverage |
+|---|---|---|
+| Short-chord obstruction and the sixteen-point case | H003–H004, N023–N029, N037. The order of endpoints bounds a finite point's number of concurrent chords. | The finite-sum and numerical obstruction are Lean declarations. The convex-polygon input is a paper proof. |
+| Seventeen points | N027–N031. All fixed-direction matchings at equality are complete, and the four crossings and center determine the coordinate calculation. | Lean checks the singleton for the explicit thirteen finite points at every real parameter 0<t<1. The reduction from the original point set uses the paper proof. |
+| Eighteen and the nineteen-point test | N026,N033–N034,N037–N041,N047. Circular vertex order determines all possible masks, and incidence/level partitions test the survivors. | Node.js finite exhaustive calculations in CI. The coverage and pruning proofs are in CONTINUATION.md. |
+| Harmonic and quantitative base bounds | H003–H004,N019,N026,N036,N046,N048. Count eligible chords separately on both sides of each parallel direction. | Lean verifies the finite reciprocal-sum inequality and the algebraic combination of demand and supply. |
+| Cubics and line covers | H001–H003,N006,N009,N023,N036,N042–N043. Restriction to a line and elementary root counting. | Paper. |
+| Two-class count and defect | H003,N044–N045,N049. Partition pairs and monochromatic triples by their determined line. | Lean verifies the exact integer identity from the two pair totals. The geometric tally and defect estimate are on paper. |
+
+The added Lean proofs use Finset.sum_le_sum, Finset.sum_sub_distrib, Finset.mul_sum and one_div_le_one_div_of_le for ordered finite sums, and the arithmetic normalization tactics ring, linarith and nlinarith. List.mem_cons and simplification expose the explicit coordinate list. No target theorem search or import was used. The integer and real-number infrastructure and standard axioms have the same status as in the first audit. The replacement of a two-dimensional geometry check by an integer mask or finite order is justified in the proof, independently of the interpreter used to execute the enumeration.
