@@ -118,3 +118,7 @@ A fixed-degree curve and a bounded cover by lines give separate ways to force a 
 ## Continuation, entry 35 · A separate unbounded class without the sweep
 
 On two sets with no collinear triples the formerly troublesome four-point case becomes rigid: a four-point line must split two/two. The ratio of cross-color to same-color pairs is exactly two on every possible ordinary-free line. Summation gives n(n−4)=−3(a−b)² for class sizes a,b. Handle n≤4 directly from noncollinearity. This obtains an ordinary line for any number of points satisfying the two-class assumption.
+
+## Continuation, entry 36 · Quantitative two-color identity
+
+Keeping the exceptional two-point lines in the color count gives an exact identity and a lower bound of [n(n−4)+3(a−b)²]/8 ordinary lines. This counts an unbounded family with a method independent of the sign coloring and convex chart. The grouping by actual geometric lines is a paper proof; the finite-sum algebra can be checked in Lean.
