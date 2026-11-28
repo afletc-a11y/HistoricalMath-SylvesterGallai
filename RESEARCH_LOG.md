@@ -114,3 +114,7 @@ The nine- and ten-vertex hulls fail by the short-diagonal and perfect-center cou
 ## Continuation, entry 34 · Seek applications independent of the size cutoff
 
 A fixed-degree curve and a bounded cover by lines give separate ways to force a rich line or to bound the number of other points. Apply univariate division on a line to handle an arbitrary plane cubic, and use the pencil obstruction to handle an extra point off a cubic with no real line component. Compare the number of lines in a cover with the harmonic inequality.
+
+## Continuation, entry 35 · A separate unbounded class without the sweep
+
+On two sets with no collinear triples the formerly troublesome four-point case becomes rigid: a four-point line must split two/two. The ratio of cross-color to same-color pairs is exactly two on every possible ordinary-free line. Summation gives n(n−4)=−3(a−b)² for class sizes a,b. Handle n≤4 directly from noncollinearity. This obtains an ordinary line for any number of points satisfying the two-class assumption.
