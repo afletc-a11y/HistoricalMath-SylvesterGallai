@@ -46,10 +46,57 @@ const directions = indices.slice(0, 4).map(i => {
   return reverse ? result.reverse() : result;
 });
 
-const stats = {directions: 0, nodes: 0, covered: 0, compatible: 0, pairPartitions: 0};
+const stats = {directions: 0, nodes: 0, covered: 0, compatible: 0, pairPartitions: 0, ordered: 0};
 // Blocks with two or more witnesses on a single known line.
 // The base, the hull chords, and the residual lines at different vertices
 // are different lines. Two witness labels cannot occur together twice.
+// Once all determined lines are specified, the lines through each direction
+// are the levels of a real linear functional on the fifteen finite points.
+// Vertices have ids 0..7; witness z has id 8+z (8..11 are directions).
+function orderedProjections(witnesses, lines) {
+  for (let dir=0; dir<4; dir++) {
+    const levels = lines.filter(line => line.includes(8+dir));
+    const levelOf = Array(8+witnessCount).fill(-1);
+    for (const [i,line] of levels.entries()) {
+      for (const point of line) if (point !== 8+dir) {
+        assert.equal(levelOf[point], -1);
+        levelOf[point] = i;
+      }
+    }
+    for (let i=0; i<levelOf.length; i++) if (i<8 || i>=12) assert(levelOf[i]>=0);
+    const lower = levelOf[dir], upper = levelOf[(dir+4)%8];
+    const middle = levels.map((_,i)=>i).filter(i=>i!==lower && i!==upper);
+    const rank = Array(levels.length).fill(-1);
+    rank[lower] = 0;
+    rank[upper] = levels.length-1;
+    const at = v => rank[levelOf[v]];
+    function valid() {
+      for (const chain of [[2,3],[7,6]]) {
+        const a = at((dir+chain[0])%8), b = at((dir+chain[1])%8);
+        if (!(0<a && a<b && b<levels.length-1)) return false;
+      }
+      for (let z=4; z<witnessCount; z++) {
+        const v = at(8+z);
+        for (let i=0; i<8; i++) for (let j=i+1;j<8;j++) if (witnesses[z] & chord(i,j)) {
+          const a=at(i), b=at(j);
+          if (a===b ? v!==a : !(Math.min(a,b)<v && v<Math.max(a,b))) return false;
+        }
+      }
+      return true;
+    }
+    function order(next) {
+      if (next===levels.length-1) return valid();
+      for (const i of middle) if (rank[i]<0) {
+        rank[i]=next;
+        if (order(next+1)) return true;
+        rank[i]=-1;
+      }
+      return false;
+    }
+    if (!order(1)) return false;
+  }
+  return true;
+}
 function compatible(witnesses) {
   const available = Array.from({length: witnessCount}, (_, i) => ((1 << witnessCount) - 1) ^ (1 << i));
   const free = block => block.every((x,i) => block.slice(i+1).every(y => available[x] & (1 << y)));
@@ -58,28 +105,35 @@ function compatible(witnesses) {
   }
   toggle([0,1,2,3]);
   const split = [];
+  const lines = []; // Base omitted: it contains only directions.
   for (const i of indices) {
     const residual = [];
     for (const [label, mask] of witnesses.entries()) if (!(mask & star[i])) residual.push(label);
     if (residual.length === 1 || residual.length > n - 15) return false;
-    if (residual.length === 4) split.push(residual);
+    if (residual.length === 4) split.push([i, residual]);
     else if (residual.length) {
       if (!free(residual)) return false;
       toggle(residual);
+      lines.push([i,...residual.map(z=>8+z)]);
     }
     for (let j = i+1; j < 8; j++) {
       const on = [];
       for (const [label, mask] of witnesses.entries()) if (mask & chord(i,j)) on.push(label);
       assert(on.length === 1 || on.length === 2);
+      lines.push([i,j,...on.map(z=>8+z)]);
       if (on.length === 2) {
         if (!free(on)) return false;
         toggle(on);
       }
     }
   }
+  let abstractPassed = false;
   function partitionPairs() {
     const x = available.findIndex(row => row !== 0);
-    if (x === -1) return true;
+    if (x === -1) {
+      abstractPassed = true;
+      return orderedProjections(witnesses, lines);
+    }
     const y = 31 - Math.clz32(available[x] & -available[x]);
     const common = available[x] & available[y];
     for (let z=0; z<witnessCount; z++) if (common & (1 << z)) {
@@ -87,7 +141,9 @@ function compatible(witnesses) {
       for (let w=z+1; w<witnessCount; w++) if (available[z] & common & (1 << w)) blocks.push([x,y,z,w]);
       for (const block of blocks) {
         toggle(block);
+        lines.push(block.map(z=>8+z));
         if (partitionPairs()) return true;
+        lines.pop();
         toggle(block);
       }
     }
@@ -99,19 +155,44 @@ function compatible(witnesses) {
       localPassed = true;
       return partitionPairs();
     }
-    const [a,b,c,d] = split[i];
+    const [vertex, residual] = split[i];
+    const [a,b,c,d] = residual;
     for (const [left,right] of [[[a,b],[c,d]],[[a,c],[b,d]],[[a,d],[b,c]]]) {
       if (!free(left) || !free(right)) continue;
       toggle(left); toggle(right);
+      lines.push([vertex,...left.map(z=>8+z)], [vertex,...right.map(z=>8+z)]);
       if (placeSplit(i+1)) return true;
+      lines.pop(); lines.pop();
       toggle(right); toggle(left);
     }
     return false;
   }
   const passed = placeSplit(0);
   if (localPassed) stats.compatible++;
+  if (abstractPassed) stats.pairPartitions++;
   return passed;
 }
+
+// A realizable octagon exercises all four projection tests, including singleton
+// levels, parallel chords and interior points on several chords.
+function checkProjectionExample() {
+  const points = [[2,0],[4,0],[6,2],[6,4],[4,6],[2,6],[0,4],[0,2],
+    [2,2],[4,2],[4,4],[2,4],[3,3],[3,0],[3,6]].slice(0,4+witnessCount);
+  const id = i => i<8 ? i : i+4;
+  const masks = Array(witnessCount).fill(0), lines = [];
+  for (let d=0;d<4;d++) {
+    const dx=points[d+1][0]-points[d][0], dy=points[d+1][1]-points[d][1];
+    const values=points.map(([x,y])=>dx*y-dy*x);
+    for (const v of new Set(values)) lines.push([8+d,...values.flatMap((w,i)=>w===v?[id(i)]:[])]);
+    for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(values[i]===values[j])masks[d]|=chord(i,j);
+  }
+  for(let z=8;z<points.length;z++)for(let i=0;i<8;i++)for(let j=i+1;j<8;j++) {
+    const [a,b]=points[i], [x,y]=points[j], [u,v]=points[z];
+    if ((x-a)*(v-b)===(y-b)*(u-a)) masks[z-4]|=chord(i,j);
+  }
+  assert(orderedProjections(masks,lines));
+}
+checkProjectionExample();
 
 const pivotBits = Array.from({length: 28}, (_, i) => 1 << i);
 if (reverse) pivotBits.reverse();
@@ -123,8 +204,8 @@ function fill(witnesses, covered, twice, candidates) {
     if (!missing) {
       stats.covered++;
       if (compatible(witnesses)) {
-        stats.pairPartitions++;
-        if (stats.pairPartitions === 1) console.log('First surviving assignment', witnesses);
+        stats.ordered++;
+        if (stats.ordered === 1) console.log('First surviving assignment', witnesses);
       }
     }
     return;
@@ -148,7 +229,7 @@ function fill(witnesses, covered, twice, candidates) {
   // itself may recur if compatible, including a repeated empty or singleton mask.
   const earlier = new Set();
   for (const mask of candidates) {
-    if (first && stats.pairPartitions) return;
+    if (first && stats.ordered) return;
     if (pivot && !(mask & pivot)) continue;
     const nextTwice = twice | (mask & covered);
     const next = candidates.filter(q =>
@@ -165,7 +246,7 @@ for (const c of directions[2]) for (const d of directions[3]) {
   // All unused witnesses at a vertex lie on one line, which has just one direction.
   if (star.some(row => marks.filter(m => !(row & m)).length > (n === 18 ? 1 : 2))) continue;
   stats.directions++;
-  if (first && stats.pairPartitions) continue;
+  if (first && stats.ordered) continue;
   fill(marks, union(marks), 0, finite.filter(m => marks.every(q => count(q & m) <= 1)));
 }
 if (n === 18) assert.equal(stats.directions, 181);
