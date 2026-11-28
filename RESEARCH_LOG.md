@@ -126,3 +126,7 @@ Keeping the exceptional two-point lines in the color count gives an exact identi
 ## Continuation, entry 37 · Count ordinary lines for a chosen base
 
 The support deficit measures ordinary spokes; the weighted uncovered chords measure different ordinary lines. Their sum yields the explicit lower bound in §9. The degenerate outsider hull remains covered separately by Part G. A base with small k compared with n can have both deficits zero, so this method still lacks a contradiction for sparse configurations of unbounded size.
+
+## Continuation, entry 38 · Seventy-two surviving nineteen-point assignments
+
+On commit afe6dfd the exhaustive search visited 44,961,585 nodes, retained 882,032 completely chord-covered assignments, and found 72 assignments with a partition of all remaining witness pairs. These counts use labeled directions and the checker's canonical witness ordering. The 72 are not counts of real configurations or isomorphism classes. Next test the projection levels forced by the strict interior position of a finite witness on each of its recorded chords.
