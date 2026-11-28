@@ -110,3 +110,7 @@ An initial implementation eliminated every incidence pattern using only hull-cho
 ## Continuation, entry 33 · The obstruction that changes at nineteen
 
 The nine- and ten-vertex hulls fail by the short-diagonal and perfect-center counts. For an octagon the residual witnesses may split into two pairs at a vertex. The earlier rule placing all residual witnesses on one line cannot be carried forward. Test the possibility of pair disjointness while allowing all three partitions, and distinguish combinatorial completions from realizable point sets.
+
+## Continuation, entry 34 · Seek applications independent of the size cutoff
+
+A fixed-degree curve and a bounded cover by lines give separate ways to force a rich line or to bound the number of other points. Apply univariate division on a line to handle an arbitrary plane cubic, and use the pencil obstruction to handle an extra point off a cubic with no real line component. Compare the number of lines in a cover with the harmonic inequality.
