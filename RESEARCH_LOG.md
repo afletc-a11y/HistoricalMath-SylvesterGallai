@@ -33,3 +33,6 @@ The universal claim that even lines can never be concurrent is false. For three 
 
 ## Entry 8 · Correcting the derivative sign
 For arbitrary multiplicities, divide the derivative polynomial at vertex i by one factor (t−t_L) at every incident finite even crossing. The quotient has only even-order real zeros, but the removed factor signs may vary along an occupied line. Compute the precise correction before attempting any global inequality.
+
+## Entry 9 · A separate geometric result suitable for end-to-end checking
+Fix an occupied base line and an exterior marked point. If every cross-line contains a third marked point, these witnesses are distinct and lie off the base. Record the quantitative inequality, and formalize its strict pigeonhole consequence for actual real coordinate points. This route gives a concrete infinite family of cases covering even configurations with many even directions.
