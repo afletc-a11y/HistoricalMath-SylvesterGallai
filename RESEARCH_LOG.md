@@ -45,3 +45,9 @@ At nine, three four-point lines exhaust the set. Any other line has at most one 
 
 ## Entry 12 · Pair capacity outside a base
 Each outside pair determines at most one base point. The sum of pair counts within the spoke groups at a base point is at least M/2 when M is even and (M+3)/2 when M is odd. Compare with the capacity M(M−1)/2; investigate a near-extremal base in an eleven-point set.
+
+## Entry 13 · Excluding the equality case geometrically
+At k=M−1 every direction is a perfect matching of the outsiders. In a chart where the k base points represent directions at infinity, the top and bottom supporting lines in each direction must each contain a matched pair. This needs 2k hull edges. A finite convex polygon on at most M outsiders has at most M edges. Treat an all-collinear outsider set separately: all outsider pairs then determine at most one base point. Completes the exclusion for k≥3. Now test 11-point sets whose remaining base size is at most four.
+
+## Entry 14 · Remove the perfect-matching hypothesis
+The two supporting pairs used in the equality case of the exterior-pair bound only require that each parallel fiber have size at least two. Hence in an ordinary-free configuration k marked points on a base force at least 2k outsiders. In particular k≤n/3. This strictly improves the rich-base threshold and closes n=11 using the existence of an even line. A sharper bound uses the number h of vertices of the transformed outsider hull. Examine how to verify the counting part and document projective invariance at infinity.
