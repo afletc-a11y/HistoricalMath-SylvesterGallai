@@ -2,7 +2,7 @@
 
 ## 1. Executive summary
 
-The full ordinary-line theorem is open in this experiment. A fixed coloring proves a restriction on the even lines of any noncollinear finite point set. A separate injection gives an ordinary line for configurations having a sufficiently rich base line. Formal coverage is listed per declaration in VERIFICATION.md.
+The unrestricted target remains open in this experiment. The paper proof reaches every set of at most **15 points**, and every set having a k-point line with k≥3 and n≤4k−1. It combines a coloring that forces an even line with a separate bound obtained from the exterior convex hull. Lean verifies a geometric ordinary-spoke theorem for bases containing at least half the points. VERIFICATION.md lists the other formalized components.
 
 ## 2. Target and conventions
 
@@ -31,12 +31,12 @@ At any regular t (none of the finitely many crossing slopes), order the f_p(t) i
 ### C. The pencil obstruction (N009)
 Suppose every even line of S passes through the same finite point O. If O is outside S, take O as the origin and choose linear coordinates u,v with u(p)≠0 for every p∈S. This is possible by avoiding finitely many forbidden lines through O. Map (u,v) to (U,V)=(1/u,v/u). The inverse is u=1/U,v=V/U. The line au+bv=c becomes a+bV=cU. Conversely every determined image line has this form, and its finite inverse on the chart has the same marked points. A line through O containing marked points has b≠0 and c=0, so its image is horizontal. Noncollinearity is preserved. All even image lines are parallel, contradicting B.
 
-If O∈S, remove O, obtaining T. Every determined line of T avoiding O still has odd size. Thus all even lines of T pass through the unmarked O. If T were noncollinear, the preceding argument would contradict B. Hence T is collinear. Since S is noncollinear, there are at least two points in T and its line misses O. Every line joining O to a member of T is ordinary. In particular every noncollinear set with concurrent even lines is a near-pencil, and every noncollinear set without an ordinary line would have at least three even lines whose projective extensions have no common point. The converse characterization is only implicit if the base itself is even: the even lines need not be concurrent for every near-pencil.
+If O∈S, remove O, obtaining T. Every determined line of T avoiding O still has odd size. Thus all even lines of T pass through the unmarked O. If T were noncollinear, the preceding argument would contradict B. Hence T is collinear. Since S is noncollinear, there are at least two points in T and its line misses O. Every line joining O to a member of T is ordinary. In particular every noncollinear set with concurrent even lines is a near-pencil, and every noncollinear set without an ordinary line would have at least three even lines whose projective extensions have no common point. In a near-pencil the spokes all have size two. If the base has odd size the even lines are precisely the spokes. If the base has even size it is also an even line and misses their center.
 
 ### D. A rich line gives ordinary spokes (N014)
 Let a determined base L contain k points of an n-point set. Fix a marked apex P outside L. The k lines from P to the k base points are distinct. A spoke containing a third marked point contains a further point of S outside L and distinct from P. Two spokes share no such point. At most n−k−1 spokes can have a third point. Thus there are at least max(0,2k−n+1) ordinary spokes from P. In particular k≥ceil(n/2) suffices. The formal theorem ordinarySpoke tests exactly the positive-bound condition by comparing the cardinality of the base with that of the off-base witnesses other than P. Its conclusion also specifies that the ordinary line passes through P. The counting bound is proved here; the formal conclusion is existence.
 
-## 4. Constructions for independent use
+### What these constructions establish
 
 The fixed derivative signs of B give an alternating coloring under a one-direction hypothesis. The coloring obstruction A is a weighted equality criterion for any system where each pair belongs to a unique block; geometric order only supplies balanced color counts in each block. The exact sharp conclusion of the abstract count is R(k_L)=R(n) on every block. The two-point-exterior-line argument above explains the last geometric step. The determinant identity underlying the Lean witness injection is a coordinate proof of uniqueness of a line through two different points.
 
@@ -65,14 +65,6 @@ If there is only one outsider, every spoke from it to a base point is ordinary. 
 
 It follows that every k-point base with **3k>n** guarantees an ordinary line. Equality 3k=n yields no positive lower bound from 2k−h alone. In an ordinary-free set B forces an even line of size at least four; hence n≥12. This establishes the full target for n≤11. Part E gives a separate finite proof through ten.
 
-## An explicit limit of the coloring certificate (N012–N013)
-
-At a point i, passing a finite crossing direction s changes the derivative sign by (−1)^(k−1) for the line of multiplicity k through i. Start from a regular common t larger than all finite crossing slopes. At another regular t a point's sign has been toggled once for each incident finite even line with slope greater than t. This follows by crossing the finitely many roots of D_i, including simultaneous roots on different lines. To transfer alternating signs back to the initial coloring on a given block, the correction signs must be constant across that block for literal alternation. With two different correction signs on adjacent points, the recovered colors repeat there. Example: the square with vertices (0,0),(1,0),(0,1),(1,1) has vertical fibers of size two. For t>1 the ordinate order is (0,1),(0,0),(1,1),(1,0). The line through (0,0),(1,0) joins the second and fourth positions, which initially have the same color. Thus a universal fixed alternation assumption fails. The example already has ordinary lines; it tests the coloring inference only.
-
-## 11. Extensions and limits
-
-Parts D and F extend to incidence systems in which each pair determines one line and two different lines meet in at most one point. Parts B, C and G work over ordered subfields of the reals with the same finite order comparisons; for G the finite polygon boundary can equivalently be checked after embedding into the reals. G measures a direction-by-direction witness deficit and gives a constructive procedure using the minimum and maximum of each of k linear functions. Neither G nor the coloring proof excludes arbitrary low-multiplicity configurations of unbounded size.
-
 ### H. Counting the chords of the outside hull (N022–N023)
 Continue in the chart of part G and assume that S has no ordinary line. The collinear outsider cases were already excluded. Write h for the number of hull vertices. Part G gives h≥2k. No three hull vertices are collinear, because the middle of three collinear points cannot be an extreme point. Each of the h(h−1)/2 vertex pairs must therefore have a further marked point on its joining line. That point is either one of the k marked directions or one of the n−k−h finite outsiders which are not hull vertices. A fixed direction can account for at most floor(h/2) pairs, since no vertex can be paired twice in that direction. The same holds for a fixed nonvertex: two different lines from it to the same vertex are impossible. There are n−h available choices in total. Even allowing repeated coverage, h(h−1)≤(n−h)h, so 2h≤n+1. As h≥2k, we obtain
 **4k≤n+1**.
@@ -88,3 +80,13 @@ Consequently a finite noncollinear real set with a k-point line, k≥3, has an o
 
 ### I. First unresolved boundary (N024)
 In any polygon with h even and h≥4, the argument about rays in H shows at most one finite nonvertex covers h/2 distinct vertex pairs. All others cover at most h/2−1 each. At n=16 a hypothetical ordinary-free set has a four-point line by B and H (a larger one would already force an ordinary line). Choosing it as base gives 8≤h≤8, four marked directions and four finite nonvertices. There are 28 vertex pairs. The available capacity is at most 29 if a perfect finite center exists, or 28 otherwise. This local budget leaves a gap. No realization of this hypothetical incidence pattern is claimed.
+
+## An explicit limit of the coloring certificate (N012–N013)
+
+At a point i, passing a finite crossing direction s changes the derivative sign by (−1)^(k−1) for the line of multiplicity k through i. Start from a regular common t larger than all finite crossing slopes. At another regular t a point's sign has been toggled once for each incident finite even line with slope greater than t. This follows by crossing the finitely many roots of D_i, including simultaneous roots on different lines. To transfer alternating signs back to the initial coloring on a given block, the correction signs must be constant across that block for literal alternation. With two different correction signs on adjacent points, the recovered colors repeat there. Example: the square with vertices (0,0),(1,0),(0,1),(1,1) has vertical fibers of size two. For t>1 the ordinate order is (0,1),(0,0),(1,1),(1,0). The line through (0,0),(1,0) joins the second and fourth positions, which initially have the same color. Thus a universal fixed alternation assumption fails. The example already has ordinary lines; it tests the coloring inference only.
+
+
+## 11. Extensions and limits
+
+Parts D and F extend to incidence systems in which each pair determines one line and two different lines meet in at most one point. Parts B, C and G work over ordered subfields of the reals with the same finite order comparisons; for G the finite polygon boundary can equivalently be checked after embedding into the reals. G measures a direction-by-direction witness deficit and gives a constructive procedure using the minimum and maximum of each of k linear functions. Neither G nor the coloring proof excludes arbitrary low-multiplicity configurations of unbounded size.
+
