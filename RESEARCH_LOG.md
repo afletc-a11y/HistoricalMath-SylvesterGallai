@@ -78,3 +78,6 @@ Re-read the checked-in handoff and the complete hull/chord proof at main 1da603f
 
 ## Continuation, entry 24 · Sixteen closes and seventeen has a rigid residue
 At sixteen, the maximum capacity exceeds the 28 required pairs by at most one. A short-diagonal witness has reduced capacity, so all eight short diagonals would have to be carried by a single deficient witness. A finite one carries at most two; a direction carries at most three. Impossible. For seventeen, a nine-vertex hull is ruled out by the integral bound 36>8·4. The eight-vertex hull has at most four units of spare capacity. Each of the eight short diagonals costs at least half a unit; equality forces four finite witnesses each covering two crossing short diagonals, one perfect finite center and four perfect direction pairings. Examine these forced points on their own joining lines.
+
+## Continuation, entry 25 · Coordinate check
+All opposite edges are parallel and their endpoints lie on opposite rays about the same center. The ratios on consecutive rays must coincide. Following the cycle makes the ratio equal to its reciprocal, hence it is one. The polygon is centrally symmetric. Normalize two adjacent vertices to a coordinate basis and solve the remaining pairwise parallelism equations, retaining convexity and orientation conditions.
