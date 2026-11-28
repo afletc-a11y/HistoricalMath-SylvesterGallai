@@ -30,3 +30,6 @@ For k alternately colored points the pair excess is floor(k/2). Divide the pair 
 
 ## Entry 7 · The center can be a point of S
 The universal claim that even lines can never be concurrent is false. For three points on a line and one exterior point, all three even lines pass through the exterior point. After deleting the center the remaining configuration is collinear. The valid exception is a near-pencil, and its spokes give ordinary lines directly. This exception must be included in N009.
+
+## Entry 8 · Correcting the derivative sign
+For arbitrary multiplicities, divide the derivative polynomial at vertex i by one factor (t−t_L) at every incident finite even crossing. The quotient has only even-order real zeros, but the removed factor signs may vary along an occupied line. Compute the precise correction before attempting any global inequality.
