@@ -56,3 +56,6 @@ elab "#research_deps " n:ident : command => do
 #print axioms HistoricalMath.harmonicDemand
 #research_deps HistoricalMath.finiteWitnessWeight
 #research_deps HistoricalMath.harmonicDemand
+
+#print axioms HistoricalMath.twoClassOrdinaryIdentity
+#research_deps HistoricalMath.twoClassOrdinaryIdentity

@@ -107,4 +107,12 @@ theorem harmonicDemand (n h k remaining total oddSum evenSum : ℝ)
     3*k + k*evenSum - 1 ≤ n := by
   linarith
 
+/-- Integer pair accounting for two classes with no monochromatic collinear triple.
+The two hypotheses tally actual same-color and mixed pairs by line population. -/
+theorem twoClassOrdinaryIdentity (a b monoOrd mixedOrd triples quads : ℤ)
+    (samePairs : a*(a-1) + b*(b-1) = 2*monoOrd + 2*triples + 4*quads)
+    (crossPairs : a*b = mixedOrd + 2*triples + 4*quads) :
+    8*(monoOrd+mixedOrd) = (a+b)*(a+b-4) + 3*(a-b)^2 + 12*mixedOrd := by
+  nlinarith only [samePairs, crossPairs]
+
 end HistoricalMath
