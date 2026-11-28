@@ -81,3 +81,6 @@ At sixteen, the maximum capacity exceeds the 28 required pairs by at most one. A
 
 ## Continuation, entry 25 · Coordinate check
 All opposite edges are parallel and their endpoints lie on opposite rays about the same center. The ratios on consecutive rays must coincide. Following the cycle makes the ratio equal to its reciprocal, hence it is one. The polygon is centrally symmetric. Normalize two adjacent vertices to a coordinate basis and solve the remaining pairwise parallelism equations, retaining convexity and orientation conditions.
+
+## Continuation, entry 26 · Coordinate obstruction at seventeen
+Solving the parallelism identities gives b²−a²=1, with t=a+b∈(0,1). Direct substitution shows that the line through the short-diagonal intersection C in direction v₂−v₁ misses all eight vertices, the center and the other three short-diagonal intersections. The vertex determinants reduce to four nonzero expressions, with denominators 2t: (1−t²)/2, −(1−t)²/2, (1−t)(t²−t+2)/(2t), and (1−t)(t²+t+2)/(2t). This gives an ordinary line through the corresponding base point. Prepare a polynomial-coordinate version for Lean, retaining the projective and convex reduction as an explicit paper dependency.
