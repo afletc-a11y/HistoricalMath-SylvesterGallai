@@ -12,3 +12,6 @@ The target is an ordinary straight line in a finite noncollinear real point set.
 
 ## Initial formalization decision
 Use an explicit coordinate formulation with nonzero line normal. Test the compiler independently of the mathematical search. An unexecuted source file will never be called verified.
+
+## Entry 2 · A test case from the moving ordinates
+An odd-length block reverses positions of the same parity. With alternating initial colors, such a block of length 2r+1 contains r(r+1) unlike pairs and r² like pairs. The excess is r. Compare the sum of these excesses with the excess over the full list. Even blocks of size at least four obstruct the direct induction on alternation. Treat the sweep as suspect until its structural provenance is cleared.

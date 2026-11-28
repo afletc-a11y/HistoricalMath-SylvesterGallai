@@ -11,3 +11,7 @@ Opened before derivations on 28 November 2026. Historical entries date a suffici
 | N003 | Explore polars of a product of linear forms at multiple intersections. | H001–H003 | Exploratory / low / unverified | Differentiation itself is historical; a global obstruction needs proof. |
 | Q001, Q002 | Distance descent; projective arrangement face counting. Recognized proof architectures excluded at the outset. | — | Prohibited here / high / excluded | No unrestricted literature lookup. |
 | I001 | Lean kernel and compiler, source-control/build tools, plain arithmetic computation. Verification infrastructure. | None as mathematical assumptions | Modern infrastructure / high / availability under test | Automation limited to routine algebra and logic. |
+
+## Entry 2 · A parity obstruction to test
+
+N004. Color the initial ordered list of moving ordinates alternately, keeping labels fixed. Reversal of an odd consecutive block preserves the alternation. Count pairs of unlike and like colors within each crossing block. Purpose: test the omission of all even multiplicities, then investigate what information is lost at an even block of size at least four. Dependencies H001, H003 and N002. Classification: experiment construction, provisional; close to allowable-sequence arguments, merits independent review. Confidence moderate; no historical priority claim.
