@@ -45,4 +45,12 @@ theorem oddLineObstruction {ι : Type*} (s : Finset ι) (ne : s.Nonempty)
 /-- The pair excess for an equally split block of size 2r. -/
 theorem evenBlockExcess (r : ℤ) : r * r - r * (r - 1) = r := by ring
 
+/-- Numerical conclusion of the hull-chord capacity bound. Its hypotheses expose
+the geometric steps that are still proved only on paper. -/
+theorem hullChordCapacity (k h n : ℤ) (positive : 0 < h) (edges : 2 * k ≤ h)
+    (chords : h * (h - 1) ≤ (n - h) * h) : 4 * k ≤ n + 1 := by
+  rw [mul_comm (n - h) h] at chords
+  have hh : h - 1 ≤ n - h := (mul_le_mul_left positive).mp chords
+  linarith
+
 end HistoricalMath

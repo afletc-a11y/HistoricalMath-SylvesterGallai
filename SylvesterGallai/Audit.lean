@@ -37,3 +37,6 @@ elab "#research_deps " n:ident : command => do
 #research_deps HistoricalMath.on_through
 #research_deps HistoricalMath.level_zero_on_spoke
 #research_deps HistoricalMath.ordinarySpoke
+
+#print axioms HistoricalMath.hullChordCapacity
+#research_deps HistoricalMath.hullChordCapacity

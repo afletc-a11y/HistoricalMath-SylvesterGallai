@@ -63,3 +63,12 @@ For n=12 with a four-point base, 2k=M=8. In an ordinary-free configuration every
 
 ## Entry 19 · The contribution of nonvertices
 Equality in the edge budget was too restrictive. The pair capacity from the previous case survives when a chord runs through a nonvertex. A charger is a base direction or a finite nonvertex; its chords constitute a matching. Examine equality at n=4k−1 by looking at the cyclic order of vertex pairs through an interior charger. This could close sizes thirteen through fifteen without finite enumeration.
+
+## Entry 20 · Equality: all interior witnesses would have to be the same center
+The h(h−1)/2 chord bound forces h=2k at n=4k−1. All k−1 finite nonvertices must pair every vertex. A boundary nonvertex cannot do so; the only possible pair through it is on its boundary edge. For an interior nonvertex the pairs are opposite in cyclic boundary order because the half-turn on the rays has to be the shift by h/2. There cannot be two such centers. This settles n≤15 and gives a strict quantitative threshold for k≥3. The earlier equality line in PROOF.md G describes what that argument alone supplied. Part H strengthens it.
+
+## Entry 21 · A limit on near-perfect finite matchings
+In the eight-vertex case there are four directions and four finite nonvertices. With a unique possible perfect center, the capacity is 4·4+4+3·3=29, against 28 pairs. Thus there is at most one wasted incidence if a perfect center exists; without a center the capacity is exactly 28. This does not by itself produce an ordinary line. Hold this boundary as the first unresolved cardinality and retain the exact budget for a future audit.
+
+## Entry 22 · Why swapping points and determined lines fails
+Dualizing the points produces n lines, but dualizing all determined lines produces many additional marked points. The property “each pair of marked points has a third on its line” changes into a condition only on intersections of original lines. Applying the same rich-base bound to all dual vertices would require an ordinary-free hypothesis for every pair of these new vertices, which has not been shown. No dual-degree bound is used. Stop this route; it also approaches the excluded arrangement family.
