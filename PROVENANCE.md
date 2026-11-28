@@ -136,3 +136,9 @@ N032. For h=2m≥8 hull vertices, k marked directions, and r finite nonvertices,
 
 ## Continuation, entry 28 · The nine-vertex hull cannot occur at eighteen
 N033. At n=18,h=9,k=4 the chord count forces all nine witnesses to cover four chords. Finite witnesses therefore cover no short diagonal by N026. Each of the four marked directions already covers its two supporting edges and can cover at most two further chords. Thus at most eight short diagonals are covered, against nine. Dependencies H003,N019,N026. Registered before proof is added; confidence high; novelty unverified.
+
+## Continuation, entry 29 · Constraints on all four projections of the outside points
+
+N034. For an eight-vertex hull with four marked directions, opposite supporting edges must be parallel. The oriented edge directions occur in strict cyclic order. The half-turn preserves that order and has no fixed oriented edge, so it shifts the eight indices by four. At a marked direction, all non-support vertex pairs must join the two monotone chains of the projection, preserving their level order. Investigate whether witnesses can complete all four projections simultaneously at eighteen. Dependencies H003,H004,N019,N026–N029. Construction in this run, mathematical confidence high for the cyclic shift, uncertain for a contradiction. No priority claim. A finite enumeration, if used, will be explicitly derived from these conditions.
+
+N035. Examine a base-free alternative using the finite set of all ranks in a generic affine projection. Test elementary signed sums of memberships at each line size against parity at each point. Dependencies H001–H003,N004,N013. Exploratory, low confidence. A reduction to the previously excluded dual face count must be rejected.

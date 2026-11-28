@@ -90,3 +90,7 @@ At n=18 the earlier 4k bound forces maximal line size four, and the even-line le
 
 ## Continuation, entry 28 · Resolve one eighteen-point branch
 The nine-vertex case has no capacity slack. Its five finite witnesses cover four chords each and hence no short diagonal. Each direction spends two of its four chords on boundary edges, leaving at most two short diagonals. Four directions cover at most eight of the nine short diagonals. This excludes the branch without a global theorem about the directions of short diagonals. The only remaining eighteen-point hull has eight vertices and six finite nonvertices.
+
+## Continuation, entry 29 · Check complete parallelism and local degree constraints
+
+The previous remote Lean build succeeded on d0bd205. Its octagon singleton theorem checks all thirteen finite points in the normalized chart. For eighteen points, record the opposite-edge pairing independently of whether each direction matches every vertex. The pointwise incidence equation is 2a+3b=17 for the numbers of three- and four-point lines through each point. Examine how these incidence conditions interact with missing projection levels in the octagon.
