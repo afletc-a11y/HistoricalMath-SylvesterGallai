@@ -36,17 +36,19 @@ theorem level_zero_on_spoke (l : Line) (p q r : Point) (hrq : r ≠ q)
     have b := (on_iff_level l r).mp hr
     unfold area at hc
     unfold level at a b ⊢
-    linear_combination (r.1 - p.1) * a - (q.1 - p.1) * b - l.b * hc
+    linear_combination (r.1 - p.1) * a - (q.1 - p.1) * b + l.b * hc
   have eqy : (r.2 - q.2) * level l p = 0 := by
     have a := (on_iff_level l q).mp hq
     have b := (on_iff_level l r).mp hr
     unfold area at hc
     unfold level at a b ⊢
-    linear_combination (r.2 - p.2) * a - (q.2 - p.2) * b + l.a * hc
+    linear_combination (r.2 - p.2) * a - (q.2 - p.2) * b - l.a * hc
   apply (on_iff_level l p).mpr
-  by_contra hp
-  exact hrq (Prod.ext (sub_eq_zero.mp ((mul_eq_zero.mp eqx).resolve_right hp))
-    (sub_eq_zero.mp ((mul_eq_zero.mp eqy).resolve_right hp)))
+  rcases mul_eq_zero.mp eqx with hx | h
+  · rcases mul_eq_zero.mp eqy with hy | h
+    · exact (hrq (Prod.ext (sub_eq_zero.mp hx) (sub_eq_zero.mp hy))).elim
+    · exact h
+  · exact h
 
 noncomputable def basePoints (s : Finset Point) (l : Line) : Finset Point := by
   classical
