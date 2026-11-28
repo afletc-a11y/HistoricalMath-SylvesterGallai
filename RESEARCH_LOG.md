@@ -102,3 +102,7 @@ The marked directions cover no short diagonal even when their pairings are incom
 ## Continuation, entry 31 · Incidences omitted by the chord count
 
 At eighteen points there are just three witnesses more than the seven required at each hull vertex. The ones unused by hull chords must either be absent or meet at that vertex on a single line. This condition links different witnesses and all four projections. Check combinatorial feasibility before claiming another cardinality.
+
+## Continuation, entry 32 · An empty discrete relaxation at eighteen
+
+An initial implementation eliminated every incidence pattern using only hull-chord coverage, finite concurrent chord order, parallel matchings, line multiplicity at most four and uniqueness of the line through two witnesses. No completion of the residual block system was necessary. Recheck against an implementation that changes pivot and candidate order; publish inclusion of true configurations in the search space as part of the proof.
