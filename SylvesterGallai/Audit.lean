@@ -28,3 +28,12 @@ elab "#research_deps " n:ident : command => do
 #research_deps HistoricalMath.saturation
 #research_deps HistoricalMath.oddLineObstruction
 #research_deps HistoricalMath.evenBlockExcess
+
+#print axioms HistoricalMath.on_iff_level
+#print axioms HistoricalMath.on_through
+#print axioms HistoricalMath.level_zero_on_spoke
+#print axioms HistoricalMath.ordinarySpoke
+#research_deps HistoricalMath.on_iff_level
+#research_deps HistoricalMath.on_through
+#research_deps HistoricalMath.level_zero_on_spoke
+#research_deps HistoricalMath.ordinarySpoke
