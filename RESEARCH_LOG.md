@@ -21,3 +21,6 @@ At a fixed point, all other points are partitioned by incident lines. If every o
 
 ## Entry 4 · Return to interpolation
 Investigate rational functions of the pair slopes weighted by reciprocal abscissa differences, and signed moment relations that might detect double incidences even in the presence of four-point lines. The independent obstruction from Entry 3 is retained. The initial remote build and arithmetic axiom audit succeeded on commit 00edf62d6aeee3edcc48365b0a4476bf97e53fdf, run 46130139129.
+
+## Entry 5 · Lines of mixed multiplicity
+Restrict the even lines to a single exceptional direction and permit arbitrary sizes there. Within a vertical column the factors of D_i from its neighbors are constants; large evaluation parameters put each column in one contiguous block. This lets the fixed coloring alternate on the exceptional lines too. More generally a projective change of chart can handle a pencil through a point outside S. Inspect equality for even n carefully: the largest possible coefficient is n−1 for a proper odd block of size n−1, but a proper even block has coefficient at most n−3. Formalize a finite weighted pair-counting obstruction now.
