@@ -122,3 +122,7 @@ On two sets with no collinear triples the formerly troublesome four-point case b
 ## Continuation, entry 36 · Quantitative two-color identity
 
 Keeping the exceptional two-point lines in the color count gives an exact identity and a lower bound of [n(n−4)+3(a−b)²]/8 ordinary lines. This counts an unbounded family with a method independent of the sign coloring and convex chart. The grouping by actual geometric lines is a paper proof; the finite-sum algebra can be checked in Lean.
+
+## Continuation, entry 37 · Count ordinary lines for a chosen base
+
+The support deficit measures ordinary spokes; the weighted uncovered chords measure different ordinary lines. Their sum yields the explicit lower bound in §9. The degenerate outsider hull remains covered separately by Part G. A base with small k compared with n can have both deficits zero, so this method still lacks a contradiction for sparse configurations of unbounded size.
