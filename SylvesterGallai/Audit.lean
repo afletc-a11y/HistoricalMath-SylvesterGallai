@@ -21,3 +21,10 @@ elab "#research_deps " n:ident : command => do
 
 #research_deps HistoricalMath.oddBlockExcess
 #research_deps HistoricalMath.properBlockDeficit
+
+#print axioms HistoricalMath.saturation
+#print axioms HistoricalMath.oddLineObstruction
+#print axioms HistoricalMath.evenBlockExcess
+#research_deps HistoricalMath.saturation
+#research_deps HistoricalMath.oddLineObstruction
+#research_deps HistoricalMath.evenBlockExcess

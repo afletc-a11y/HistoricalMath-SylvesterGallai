@@ -24,3 +24,9 @@ Investigate rational functions of the pair slopes weighted by reciprocal absciss
 
 ## Entry 5 · Lines of mixed multiplicity
 Restrict the even lines to a single exceptional direction and permit arbitrary sizes there. Within a vertical column the factors of D_i from its neighbors are constants; large evaluation parameters put each column in one contiguous block. This lets the fixed coloring alternate on the exceptional lines too. More generally a projective change of chart can handle a pencil through a point outside S. Inspect equality for even n carefully: the largest possible coefficient is n−1 for a proper odd block of size n−1, but a proper even block has coefficient at most n−3. Formalize a finite weighted pair-counting obstruction now.
+
+## Entry 6 · Equality cases and the status of the rational weights
+For k alternately colored points the pair excess is floor(k/2). Divide the pair count by this: k for odd k and k−1 for even k. Comparing with the ratio for the whole balanced color class shows any even proper line of an even n-set has a strictly smaller ratio, as does every proper line of an odd n-set. Local interpolation identity verified: for a finite abscissa list on a line, sum_i sum_{j≠i} 1/(x_i−x_j)=0, whereas weighting by x_i gives one per unordered pair. Distinct roots suffice, so neither identity detects double lines. Explore gauge dependence for more than one exceptional direction.
+
+## Entry 7 · The center can be a point of S
+The universal claim that even lines can never be concurrent is false. For three points on a line and one exterior point, all three even lines pass through the exterior point. After deleting the center the remaining configuration is collinear. The valid exception is a near-pencil, and its spokes give ordinary lines directly. This exception must be included in N009.
