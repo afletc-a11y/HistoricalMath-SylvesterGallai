@@ -1,4 +1,4 @@
-import SylvesterGallai.Main
+import SylvesterGallai.Octagon
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -40,3 +40,14 @@ elab "#research_deps " n:ident : command => do
 
 #print axioms HistoricalMath.hullChordCapacity
 #research_deps HistoricalMath.hullChordCapacity
+
+#print axioms HistoricalMath.octagonOthers_avoid
+#print axioms HistoricalMath.octagonSingleton
+#print axioms HistoricalMath.shortDiagonalBudget
+#print axioms HistoricalMath.sixteenCapacityImpossible
+#print axioms HistoricalMath.seventeenCapacityEquality
+#research_deps HistoricalMath.octagonOthers_avoid
+#research_deps HistoricalMath.octagonSingleton
+#research_deps HistoricalMath.shortDiagonalBudget
+#research_deps HistoricalMath.sixteenCapacityImpossible
+#research_deps HistoricalMath.seventeenCapacityEquality

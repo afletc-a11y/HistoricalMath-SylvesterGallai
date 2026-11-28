@@ -1,1 +1,1 @@
-import SylvesterGallai.Main
+import SylvesterGallai.Octagon
