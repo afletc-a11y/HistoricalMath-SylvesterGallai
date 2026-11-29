@@ -71,3 +71,5 @@ The corrected source d91d9139c3f776e5289dc6ee761d17237b7bd3ad passed [run 462507
 | HistoricalMath.missingLevel_unique | N057 | In the closed unit square away from its center, at most one of six specified levels is hit when c>1. The derivation of the octagon and its list of singleton lines remains a paper proof. |
 
 Historical admissibility and originality of the full arguments await independent assessment.
+
+Commit 8b5b1ed446482e5e3f96fd26747d9c60b70e5fa4 passed [run 46251482145](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46251482145), job 141310465809. The build and all 28 axiom and dependency audits passed. The names, axioms, and provenance for the unchanged Lean declarations are recorded above at d91d913. The separate JavaScript searches at 21 points found zero compatible assignments for both e=3 and e=2. The job checked 108,864 and 5,761,112 fully covered assignments respectively; at e=3, 16,688 passed the preliminary projection-level test. [Observed build, axiom and search output](verification/8b5b1ed/build-and-search.log). Geometric reduction and search completeness are paper arguments (N058–N059).

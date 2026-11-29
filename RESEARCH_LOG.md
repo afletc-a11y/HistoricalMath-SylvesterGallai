@@ -168,3 +168,5 @@ The separate-direction test allows assignments in the three-boundary-point case.
 The first complete three- and two-boundary searches found no residual grouping. Record a cross-base question: the boundary count e(L) is expressed by cyclic neighbors in the pencils through the four points on L. The resulting restriction should apply to every four-point base simultaneously. Verify both searches in CI before using the constraint as a certified computational outcome.
 
 The direction tuples in the octagon search only use parallel matchings individually. Couple them before assigning the interior marks: form the four opposite-vertex midpoints and trace what a full direction does to consecutive differences. This can force central symmetry even when the center is unmarked.
+
+Inspected job 141310465809. The two- and three-boundary branches have zero compatible residual groups. Applying their common e≤1 conclusion to every four-point base excludes a point incident to six four-point lines. The midpoint argument separately forces central symmetry whenever two different marked directions both pair all eight vertices.
