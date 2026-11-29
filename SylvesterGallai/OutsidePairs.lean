@@ -28,7 +28,7 @@ private theorem areaOfOn (l : Line) (b p q : Point)
         unfold area
         linear_combination (p.1-b.1)*(eq-eb) - (q.1-b.1)*(ep-eb))).resolve_left ha
 
-noncomputable private def group (o : Finset Point) (b p : Point) : Finset Point := by
+private noncomputable def group (o : Finset Point) (b p : Point) : Finset Point := by
   classical
   exact o.filter (fun x => area b p x = 0)
 
@@ -85,9 +85,10 @@ theorem outsidePairBudget (s : Finset Point) (l : Line) (no : ¬ ∃ m, Ordinary
   have diff (b) (hb : b ∈ B) (p) (hp : p ∈ o) : b ≠ p :=
     fun e => (out p hp).2 (e ▸ (base b hb).2)
   have own (b p) (hp : p ∈ o) : p ∈ group o b p :=
-    Finset.mem_filter.mpr ⟨hp,by simp [area]⟩
+    Finset.mem_filter.mpr ⟨hp,by simp [area,mul_comm]⟩
   have thick (b) (hb : b ∈ B) (p) (hp : p ∈ o) : 2 ≤ (group o b p).card := by
-    by_contra! small
+    apply Classical.byContradiction
+    intro small
     let m := through b p (diff b hb p hp)
     apply no
     refine ⟨m,b,(base b hb).1,p,(out p hp).1,diff b hb p hp,?_⟩
@@ -101,7 +102,7 @@ theorem outsidePairBudget (s : Finset Point) (l : Line) (no : ¬ ∃ m, Ordinary
           (level_zero_on_spoke l p r b e.symm hrl (base b hb).2 (by rwa [← areaCycle b p r]))
         have mem : r ∈ group o b p := Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨hr,off⟩,h⟩
         exact Or.inr (Finset.card_le_one.mp (by omega : (group o b p).card ≤ 1) r mem p (own b p hp))
-    · rintro (rfl | rfl) <;> simp [area]
+    · rintro (rfl | rfl) <;> simp [area,mul_comm]
   let countAt (b p : Point) := ((o.erase p).filter (fun q => area b p q = 0)).card
   have localCost (b) (hb : b ∈ B) :
       o.card + (if o.card%2=1 then 3 else 0) ≤ ∑ p ∈ o, countAt b p := by
@@ -141,12 +142,14 @@ theorem outsidePairBudget (s : Finset Point) (l : Line) (no : ¬ ∃ m, Ordinary
         have eq : (o.erase p).filter (fun q => area b p q = 0) = (f p).erase p := by
           ext q
           simp [f,group,and_assoc]
-        simp [countAt,eq,Finset.card_erase_of_mem (own b p hp)]
+        change (f p).card-1 = ((o.erase p).filter _).card
+        rw [eq, Finset.card_erase_of_mem (show p ∈ f p from own b p hp)]
   have single (p) (hp : p ∈ o) (q) (hq : q ∈ o.erase p) :
       (B.filter (fun b => area b p q = 0)).card ≤ 1 := by
     apply Finset.card_le_one.mpr
     intro b hb c hc
-    by_contra hbc
+    apply Classical.byContradiction
+    intro hbc
     obtain ⟨hb,eb⟩ := Finset.mem_filter.mp hb
     obtain ⟨hc,ec⟩ := Finset.mem_filter.mp hc
     let m := through p q (Finset.ne_of_mem_erase hq).symm
