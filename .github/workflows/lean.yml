@@ -47,9 +47,15 @@ jobs:
           set -euo pipefail
           node scripts/octagon-incidences.mjs | tee verification/residual-eighteen.log
           node scripts/octagon-incidences.mjs --nineteen | tee verification/residual-nineteen.log
+      - name: Check octagons with two or three boundary marks at twenty-one
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/octagon-incidences.mjs --boundary=3 | tee verification/boundary-three.log
+          node scripts/octagon-incidences.mjs --boundary=2 | tee verification/boundary-two.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lean-verification-${{ github.sha }}
-          path: verification/
+          path: verification/*.log
           if-no-files-found: warn

@@ -1,10 +1,14 @@
-// Test the necessary incidences for an octagonal hull at n=18 or 19.
+// Test the necessary incidences for an octagonal hull at n=18, 19, or 21 (with specified boundary occupancy).
 // Hull vertices are indexed 0..7. Bits 0..27 represent their unordered pairs.
 import assert from 'node:assert/strict';
 
 const reverse = process.argv.includes('--reverse');
-const n = process.argv.includes('--nineteen') ? 19 : 18;
+const boundaryArgument = process.argv.find(arg => arg.startsWith('--boundary='));
+const boundary = boundaryArgument ? Number(boundaryArgument.split('=')[1]) : null;
+if (boundary !== null) assert(Number.isInteger(boundary) && boundary >= 0 && boundary <= 3);
+const n = boundary !== null ? 21 : process.argv.includes('--nineteen') ? 19 : 18;
 const witnessCount = n - 8;
+const coreCount = witnessCount - (boundary ?? 0);
 const first = process.argv.includes('--first');
 const row = () => Array(8).fill(0);
 const pair = Array.from({length: 8}, row);
@@ -46,12 +50,42 @@ const directions = indices.slice(0, 4).map(i => {
   return reverse ? result.reverse() : result;
 });
 
-const stats = {directions: 0, nodes: 0, covered: 0, compatible: 0, pairPartitions: 0, ordered: 0};
-// Blocks with two or more witnesses on a single known line.
-// The base, the hull chords, and the residual lines at different vertices
-// are different lines. Two witness labels cannot occur together twice.
+
+// A dihedral relabeling preserves incidence and the number of boundary marks.
+// The four distinguished directions follow their pairs of opposite support edges.
+function symmetries() {
+  const transforms = [];
+  for (let offset=0; offset<8; offset++) for (const sign of [-1,1]) {
+    const vertex = i => (offset + sign*i + 8) % 8;
+    const image = new Map();
+    for (const mask of new Set([...finite,...directions.flat()])) {
+      let result = 0;
+      for (let i=0; i<8; i++) for (let j=i+1; j<8; j++) {
+        if (mask & chord(i,j)) result |= chord(vertex(i),vertex(j));
+      }
+      image.set(mask,result);
+    }
+    const index = [0,1,2,3].map(i => (offset + sign*i + (sign<0 ? -1 : 0) + 8) % 4);
+    transforms.push({image,index});
+  }
+  return transforms;
+}
+const transforms = symmetries();
+function canonicalDirections(masks) {
+  for (const {image,index} of transforms) {
+    const candidate = Array(4);
+    masks.forEach((m,i) => { candidate[index[i]]=image.get(m); });
+    for (let i=0; i<4; i++) {
+      if (candidate[i] < masks[i]) return false;
+      if (candidate[i] > masks[i]) break;
+    }
+  }
+  return true;
+}
+
+const stats = {cores:0, separate:0, directions: 0, nodes: 0, covered: 0, compatible: 0, pairPartitions: 0, ordered: 0};
 // Once all determined lines are specified, the lines through each direction
-// are the levels of a real linear functional on the fifteen finite points.
+// are the levels of a real linear functional on the finite points.
 // Vertices have ids 0..7; witness z has id 8+z (8..11 are directions).
 function orderedProjections(witnesses, lines) {
   for (let dir=0; dir<4; dir++) {
@@ -97,6 +131,114 @@ function orderedProjections(witnesses, lines) {
   }
   return true;
 }
+const edgeBits = indices.map(i => chord(i, i+1));
+const edges = union(edgeBits);
+const patterns = new Map();
+function hullLevels(dir, mask) {
+  const key = dir + ':' + mask;
+  if (patterns.has(key)) return patterns.get(key);
+  const result = [];
+  for (let size=6;size<=8;size++) {
+    for (let a=1;a<size-1;a++) for(let b=a+1;b<size-1;b++)
+    for (let c=1;c<size-1;c++) for(let d=c+1;d<size-1;d++) {
+      const rank=Array(8);
+      [0,0,a,b,size-1,size-1,d,c].forEach((v,i)=>rank[(i+dir)%8]=v);
+      let actual=0;
+      const population=Array(size).fill(0), pairAt=Array(size).fill(0);
+      for(let i=0;i<8;i++) {
+        population[rank[i]]++;
+        for(let j=0;j<i;j++) if(rank[i]===rank[j]) {
+          actual |= chord(i,j);
+          pairAt[rank[i]]=chord(i,j);
+        }
+      }
+      if(actual===mask) result.push({rank,population,pairAt});
+    }
+  }
+  patterns.set(key,result);
+  return result;
+}
+function optionsFor(mask, pattern) {
+  const {rank,population,pairAt}=pattern;
+  const size=population.length;
+  let lo=0, hi=size-1;
+  for (let i=0; i<8; i++) for (let j=i+1; j<8; j++) if (mask & chord(i,j)) {
+    const a=rank[i], b=rank[j];
+    lo=Math.max(lo,Math.min(a,b)+Number(a!==b));
+    hi=Math.min(hi,Math.max(a,b)-Number(a!==b));
+  }
+  let choices=0;
+  for(let r=lo;r<=hi;r++) if(!pairAt[r] || (mask & pairAt[r])) choices |= 1<<r;
+  return choices;
+}
+const optionCache = new WeakMap();
+function choicesFor(mask, pattern) {
+  if(!optionCache.has(pattern))optionCache.set(pattern,new Map());
+  const map=optionCache.get(pattern);
+  if(!map.has(mask))map.set(mask,optionsFor(mask,pattern));
+  return map.get(mask);
+}
+function feasible(marks,dir) {
+  for(const pattern of hullLevels(dir,marks[dir])) {
+    const candidates=marks.slice(4).map(m=>choicesFor(m,pattern));
+    if(candidates.some(v=>v===0))continue;
+    candidates.sort((a,b)=>count(a)-count(b));
+    const pop=pattern.population.slice();
+    function place(i) {
+      if(i===candidates.length)return pop.every(v=>v>=2 && v<=3);
+      for(let rest=candidates[i];rest;rest&=rest-1) {
+        const p=31-Math.clz32(rest&-rest);
+        if(pop[p]>=3)continue;
+        pop[p]++;
+        if(place(i+1))return true;
+        pop[p]--;
+      }
+      return false;
+    }
+    if(place(0))return true;
+  }
+  return false;
+}
+
+// At v the rays to the seven other vertices occur in strictly cyclic order.
+// If a finite point lies on an open chord, its ray lies between the endpoint
+// rays. Any group on one residual line must have a common sector at v.
+const sectorCache = indices.map(() => new Map());
+function sectors(vertex, mask) {
+  if (sectorCache[vertex].has(mask)) return sectorCache[vertex].get(mask);
+  let lo = 1, hi = 7;
+  for (let a = 1; a < 7; a++) for (let b = a+1; b <= 7; b++) {
+    if (mask & chord(vertex+a, vertex+b)) {
+      lo = Math.max(lo, a);
+      hi = Math.min(hi, b);
+    }
+  }
+  let bits = 0;
+  for (let a = lo; a < hi; a++) bits |= 1 << a;
+  sectorCache[vertex].set(mask,bits);
+  return bits;
+}
+const partitionCache = new Map();
+function partitions(labels) {
+  const key = labels.reduce((bits,i) => bits | (1<<i),0);
+  if (partitionCache.has(key)) return partitionCache.get(key);
+  if (!labels.length) return [[]];
+  const [first, ...rest] = labels;
+  const result = [];
+  for (let i=0; i<rest.length; i++) {
+    const left = rest.filter((_, j) => i !== j);
+    for (const part of partitions(left)) result.push([[first, rest[i]], ...part]);
+    for (let j=0; j<left.length; j++) {
+      const others = left.filter((_, k) => k !== j);
+      // The two partners of the first label occur in increasing order.
+      if (rest[i] >= left[j]) continue;
+      for (const part of partitions(others)) result.push([[first, rest[i], left[j]], ...part]);
+    }
+  }
+  partitionCache.set(key,result);
+  return result;
+}
+assert.deepEqual([0,1,2,3,4,5,6].map(n => partitions(indices.slice(0,n)).length), [1,0,1,1,3,10,25]);
 function compatible(witnesses) {
   const available = Array.from({length: witnessCount}, (_, i) => ((1 << witnessCount) - 1) ^ (1 << i));
   const free = block => block.every((x,i) => block.slice(i+1).every(y => available[x] & (1 << y)));
@@ -110,11 +252,14 @@ function compatible(witnesses) {
     const residual = [];
     for (const [label, mask] of witnesses.entries()) if (!(mask & star[i])) residual.push(label);
     if (residual.length === 1 || residual.length > n - 15) return false;
-    if (residual.length === 4) split.push([i, residual]);
-    else if (residual.length) {
-      if (!free(residual)) return false;
-      toggle(residual);
-      lines.push([i,...residual.map(z=>8+z)]);
+    if (residual.length) {
+      const options = partitions(residual).filter(part => part.every(block => {
+        if (!free(block)) return false;
+        if (n !== 21) return true;
+        return block.reduce((bits,z) => z<4 ? bits : bits & sectors(i,witnesses[z]), 126) !== 0;
+      }));
+      if (!options.length) return false;
+      split.push([i,options]);
     }
     for (let j = i+1; j < 8; j++) {
       const on = [];
@@ -127,6 +272,11 @@ function compatible(witnesses) {
       }
     }
   }
+  for (const item of split) {
+    item[1] = item[1].filter(part => part.every(free));
+    if (!item[1].length) return false;
+  }
+  split.sort((a,b) => a[1].length - b[1].length);
   let abstractPassed = false;
   function partitionPairs() {
     const x = available.findIndex(row => row !== 0);
@@ -155,15 +305,18 @@ function compatible(witnesses) {
       localPassed = true;
       return partitionPairs();
     }
-    const [vertex, residual] = split[i];
-    const [a,b,c,d] = residual;
-    for (const [left,right] of [[[a,b],[c,d]],[[a,c],[b,d]],[[a,d],[b,c]]]) {
-      if (!free(left) || !free(right)) continue;
-      toggle(left); toggle(right);
-      lines.push([vertex,...left.map(z=>8+z)], [vertex,...right.map(z=>8+z)]);
+    const [vertex, options] = split[i];
+    for (const groups of options) {
+      if (!groups.every(free)) continue;
+      for (const block of groups) {
+        toggle(block);
+        lines.push([vertex,...block.map(z=>8+z)]);
+      }
       if (placeSplit(i+1)) return true;
-      lines.pop(); lines.pop();
-      toggle(right); toggle(left);
+      for (const block of groups) {
+        lines.pop();
+        toggle(block);
+      }
     }
     return false;
   }
@@ -177,7 +330,7 @@ function compatible(witnesses) {
 // levels, parallel chords and interior points on several chords.
 function checkProjectionExample() {
   const points = [[2,0],[4,0],[6,2],[6,4],[4,6],[2,6],[0,4],[0,2],
-    [2,2],[4,2],[4,4],[2,4],[3,3],[3,0],[3,6]].slice(0,4+witnessCount);
+    [2,2],[4,2],[4,4],[2,4],[3,3],[3,0],[3,6],[1,2],[5,4]].slice(0,4+witnessCount);
   const id = i => i<8 ? i : i+4;
   const masks = Array(witnessCount).fill(0), lines = [];
   for (let d=0;d<4;d++) {
@@ -192,22 +345,55 @@ function checkProjectionExample() {
   }
   assert(orderedProjections(masks,lines));
 }
+// Seventeen finite points with six horizontal levels of populations
+// 3,3,3,3,3,2. Compute the masks from coordinates as a positive control
+// for the independent level-occupancy routine.
+function checkOccupancyExample() {
+  const points = [[2,0],[4,0],[6,2],[6,4],[4,6],[2,6],[0,4],[0,2],
+    [3,0],[2,1],[3,1],[4,1],[3,2],[1,3],[3,3],[5,3],[3,4]];
+  const marks = Array(13).fill(0);
+  for (let i=0; i<8; i++) for (let j=i+1; j<8; j++) {
+    const [x,y] = points[i], [u,v] = points[j];
+    if (y === v) marks[0] |= chord(i,j);
+    for (let z=8; z<points.length; z++) {
+      const [a,b] = points[z];
+      if ((a-x)*(v-y) === (b-y)*(u-x)) marks[z-4] |= chord(i,j);
+    }
+  }
+  assert(feasible(marks,0));
+}
+checkOccupancyExample();
 checkProjectionExample();
 
 const pivotBits = Array.from({length: 28}, (_, i) => 1 << i);
 if (reverse) pivotBits.reverse();
+// Each boundary nonvertex is in a distinct open edge. It cannot add a
+// missing chord because every edge is already a marked-direction support.
+function decorate(core) {
+  stats.cores++;
+  function check(marks, start, left) {
+    if (left) {
+      for (let i=start; i<=8-left; i++) check([...marks,edgeBits[i]],i+1,left-1);
+      return;
+    }
+    stats.covered++;
+    // At three boundary marks, measure the independent-level relaxation.
+    // Other sizes go directly to the joint residual and projection checks.
+    if (boundary === 3 && ![0,1,2,3].every(d=>feasible(marks,d))) return;
+    if (boundary === 3) stats.separate++;
+    if (compatible(marks)) {
+      stats.ordered++;
+      if (stats.ordered === 1) console.log('First surviving assignment', JSON.stringify(marks));
+    }
+  }
+  check(core,0,boundary ?? 0);
+}
 function fill(witnesses, covered, twice, candidates) {
   stats.nodes++;
   const missing = allChords ^ covered;
-  const slots = witnessCount - witnesses.length;
+  const slots = coreCount - witnesses.length;
   if (!slots) {
-    if (!missing) {
-      stats.covered++;
-      if (compatible(witnesses)) {
-        stats.ordered++;
-        if (stats.ordered === 1) console.log('First surviving assignment', witnesses);
-      }
-    }
+    if (!missing) decorate(witnesses);
     return;
   }
   if (count(missing & short) > 2 * slots) return;
@@ -243,13 +429,33 @@ for (const a of directions[0]) for (const b of directions[1])
 for (const c of directions[2]) for (const d of directions[3]) {
   const marks = [a, b, c, d];
   if (count(union(marks)) !== marks.reduce((s, m) => s + count(m), 0)) continue;
-  // All unused witnesses at a vertex lie on one line, which has just one direction.
-  if (star.some(row => marks.filter(m => !(row & m)).length > (n === 18 ? 1 : 2))) continue;
+  // Each remaining line through the vertex uses at least two residual witnesses
+  // and can contain at most one of the unused marked directions.
+  if (star.some(row => marks.filter(m => !(row & m)).length > Math.floor((n-15)/2))) continue;
+  // The three-boundary branch is small enough to retain every labeling.
+  if (n === 21 && boundary !== 3 && !canonicalDirections(marks)) continue;
   stats.directions++;
   if (first && stats.ordered) continue;
-  fill(marks, union(marks), 0, finite.filter(m => marks.every(q => count(q & m) <= 1)));
+  fill(marks, union(marks), 0, finite.filter(m => (n !== 21 || !(m & edges)) && marks.every(q => count(q & m) <= 1)));
 }
 if (n === 18) assert.equal(stats.directions, 181);
 assert(stats.covered > 0);
-if (n === 18) assert.equal(stats.compatible, 0);
-console.log(JSON.stringify({n, order: reverse ? 'reverse' : 'forward', ...stats}));
+if (!first) {
+  if (n === 18) assert.equal(stats.compatible, 0);
+  if (n === 19) {
+    assert.equal(stats.covered, 882032);
+    assert.equal(stats.pairPartitions, 72);
+    assert.equal(stats.ordered, 0);
+  }
+  if (boundary === 3) {
+    assert.equal(stats.covered, 108864);
+    assert.equal(stats.separate, 16688);
+    assert.equal(stats.compatible, 0);
+  }
+  if (boundary === 2) {
+    assert.equal(stats.covered, 5761112);
+    assert.equal(stats.compatible, 0);
+  }
+}
+console.log(JSON.stringify({n, boundary, order: reverse ? 'reverse' : 'forward', ...stats}));
+
