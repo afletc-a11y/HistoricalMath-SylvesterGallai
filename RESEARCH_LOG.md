@@ -158,3 +158,7 @@ Run 46249733070 verified geometricPairCount and the actual ordinary-line conclus
 ## 29 November · Boundary witnesses cannot cheaply repair the normalized octagon
 
 For an octagon with four marked directions there is a difference between boundary and interior nonvertices: a boundary nonvertex yields zero new hull chords. At twenty-one, removing four of them would reproduce all the vertex-chord equalities from seventeen. Examine the forced core independently of whether its other pairs are covered by the added boundary points. The singleton lines through the center and the four short-diagonal crossings give a possible obstruction.
+
+## 29 November · Per-direction level occupancy in the e=3 branch
+
+For exactly three boundary marks, first cover the hull chords with the four directions and six interior marks. Insert boundary marks on three distinct edges. A projection can now be tested on its own by ordering the paired/unpaired hull levels and placing the nine finite witnesses on or between them. Full pairwise line grouping is unnecessary as a first test. Check correctness and actual survivor counts before extending the range of a theorem.
