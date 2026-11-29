@@ -1,5 +1,5 @@
 import SylvesterGallai.Octagon
-import SylvesterGallai.PairCount
+import SylvesterGallai.ColoredPairs
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -75,3 +75,8 @@ elab "#research_deps " n:ident : command => do
 #research_deps HistoricalMath.choose_two_not_dvd_three
 #print axioms HistoricalMath.ordinary_of_mod_three_of_atMostFour
 #research_deps HistoricalMath.ordinary_of_mod_three_of_atMostFour
+
+#print axioms HistoricalMath.geometricPairCountOn
+#print axioms HistoricalMath.ordinaryCount_twoClasses
+#research_deps HistoricalMath.geometricPairCountOn
+#research_deps HistoricalMath.ordinaryCount_twoClasses
