@@ -1,4 +1,5 @@
 import SylvesterGallai.Octagon
+import SylvesterGallai.PairCount
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -59,3 +60,18 @@ elab "#research_deps " n:ident : command => do
 
 #print axioms HistoricalMath.twoClassOrdinaryIdentity
 #research_deps HistoricalMath.twoClassOrdinaryIdentity
+
+#print axioms HistoricalMath.on_line_iff_area
+#research_deps HistoricalMath.on_line_iff_area
+#print axioms HistoricalMath.pairTrace_eq_base
+#research_deps HistoricalMath.pairTrace_eq_base
+#print axioms HistoricalMath.pair_has_line
+#research_deps HistoricalMath.pair_has_line
+#print axioms HistoricalMath.ordinary_of_card_two
+#research_deps HistoricalMath.ordinary_of_card_two
+#print axioms HistoricalMath.geometricPairCount
+#research_deps HistoricalMath.geometricPairCount
+#print axioms HistoricalMath.choose_two_not_dvd_three
+#research_deps HistoricalMath.choose_two_not_dvd_three
+#print axioms HistoricalMath.ordinary_of_mod_three_of_atMostFour
+#research_deps HistoricalMath.ordinary_of_mod_three_of_atMostFour

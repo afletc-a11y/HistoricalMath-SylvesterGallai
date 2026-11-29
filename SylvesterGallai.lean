@@ -1,1 +1,2 @@
 import SylvesterGallai.Octagon
+import SylvesterGallai.PairCount
