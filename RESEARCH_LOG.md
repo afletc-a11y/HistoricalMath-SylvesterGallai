@@ -138,3 +138,7 @@ An occasional collinear triple in a color class can be charged explicitly. The f
 ## 29 November · Recover the nineteen-point outcome, then test arithmetic at twenty
 
 Re-read the source and job 141064495023. The nineteen-point run on d145ae65645c09a6539bf8de5bc25af875e82687 left 72 assignments admitting abstract line partitions and zero admitting all four projection orders. The handoff still displayed the earlier fifteen-point result when this turn began. Register a pair-count congruence to check whether twenty requires a larger search at all.
+
+## 29 November · From a cardinality to an unbounded line-cover class
+
+The twenty-point pair congruence eliminates even the abstract three/four line populations. Now consider an arbitrary cover by five lines. Each base in that cover has at most eight outsider hull vertices, regardless of the total number of marks. This offers a separate route to a uniform bound in terms of the number of covering lines.
