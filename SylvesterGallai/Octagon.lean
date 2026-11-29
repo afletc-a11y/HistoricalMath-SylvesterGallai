@@ -115,4 +115,31 @@ theorem twoClassOrdinaryIdentity (a b monoOrd mixedOrd triples quads : ℤ)
     8*(monoOrd+mixedOrd) = (a+b)*(a+b-4) + 3*(a-b)^2 + 12*mixedOrd := by
   nlinarith only [samePairs, crossPairs]
 
+/-- The six singleton levels in the normalized seventeen-point core. -/
+inductive MissingLevel where
+  | vertical | horizontal | sumPos | sumNeg | diffPos | diffNeg
+
+def MissingLevel.hits (i : MissingLevel) (x y c : ℝ) : Prop :=
+  match i with
+  | .vertical => x = 0
+  | .horizontal => y = 0
+  | .sumPos => x + y = c
+  | .sumNeg => x + y = -c
+  | .diffPos => x - y = c
+  | .diffNeg => x - y = -c
+
+/-- In the closed bounding square, only the core center can hit two of
+these levels. A new finite point therefore repairs at most one singleton. -/
+theorem missingLevel_unique (x y c : ℝ) (hc : 1 < c)
+    (xl : -1 ≤ x) (xu : x ≤ 1) (yl : -1 ≤ y) (yu : y ≤ 1)
+    (away : ¬ (x = 0 ∧ y = 0)) (i j : MissingLevel)
+    (hi : i.hits x y c) (hj : j.hits x y c) : i = j := by
+  cases i <;> cases j <;> try rfl
+  all_goals exfalso
+  all_goals dsimp [MissingLevel.hits] at hi hj
+  all_goals first
+    | exact away ⟨hi,hj⟩
+    | exact away ⟨hj,hi⟩
+    | linarith only [hi,hj,hc,xl,xu,yl,yu]
+
 end HistoricalMath

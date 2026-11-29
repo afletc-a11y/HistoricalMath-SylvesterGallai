@@ -80,9 +80,11 @@ theorem ordinaryCount_twoClasses (a b : Finset Point) (disj : Disjoint a b)
     have ea : basePoints s l ∩ a = basePoints a l := by
       ext p
       simp [basePoints,s,and_assoc,and_left_comm,and_comm]
+      exact fun _ h => Or.inl h
     have eb : basePoints s l ∩ b = basePoints b l := by
       ext p
       simp [basePoints,s,and_assoc,and_left_comm,and_comm]
+      exact fun _ h => Or.inr h
     have eu : basePoints s l = basePoints a l ∪ basePoints b l := by
       ext p
       simp [basePoints,s,or_and_right]

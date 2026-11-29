@@ -80,3 +80,6 @@ elab "#research_deps " n:ident : command => do
 #print axioms HistoricalMath.ordinaryCount_twoClasses
 #research_deps HistoricalMath.geometricPairCountOn
 #research_deps HistoricalMath.ordinaryCount_twoClasses
+
+#print axioms HistoricalMath.missingLevel_unique
+#research_deps HistoricalMath.missingLevel_unique
