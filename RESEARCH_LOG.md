@@ -166,3 +166,5 @@ For exactly three boundary marks, first cover the hull chords with the four dire
 The separate-direction test allows assignments in the three-boundary-point case. A ray from a hull vertex supplies a second order check within each residual group: intersect the intervals allowed by the group's known chord segments. Apply it during the full pair partition, including the two possible size patterns for six residual labels.
 
 The first complete three- and two-boundary searches found no residual grouping. Record a cross-base question: the boundary count e(L) is expressed by cyclic neighbors in the pencils through the four points on L. The resulting restriction should apply to every four-point base simultaneously. Verify both searches in CI before using the constraint as a certified computational outcome.
+
+The direction tuples in the octagon search only use parallel matchings individually. Couple them before assigning the interior marks: form the four opposite-vertex midpoints and trace what a full direction does to consecutive differences. This can force central symmetry even when the center is unmarked.
