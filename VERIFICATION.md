@@ -61,3 +61,13 @@ For each addition below the prefix is HistoricalMath. All eight Octagon declarat
 Run 46249733070, job 141304997986, checked on_line_iff_area, pairTrace_eq_base, pair_has_line, ordinary_of_card_two, geometricPairCount, choose_two_not_dvd_three and ordinary_of_mod_three_of_atMostFour (H001,H003,N050). All except choose_two_not_dvd_three reported [propext, Classical.choice, Quot.sound]; that arithmetic lemma reported [propext, Quot.sound]. The last declaration starts with an actual finite set of real coordinate points, its size residue, and an actual line occupancy bound, and returns a line with the project's Ordinary predicate. No pair-count identity is assumed by its caller. The geometric proof of the four-point cap at twenty remains informal.
 
 The first geometric two-class build at cb5dedae7ad85b504c5fa31e57a99bbb4840a400 failed in [run 46250430765](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46250430765). Two finite-union membership goals remained after simplification. The repair supplies the left and right disjunction injections explicitly. The same revision cycle adds a real-coordinate separation lemma for the boundary-witness argument.
+
+The corrected source d91d9139c3f776e5289dc6ee761d17237b7bd3ad passed [run 46250716508](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46250716508), job 141308093636. The project build, the separate closure and axiom audit, and both finite searches passed. The full closure and axiom output is archived in [verification/d91d913/audit.log](verification/d91d913/audit.log). The [build and search summary](verification/d91d913/build-and-search.log) contains the observed results. This run covers 28 named declarations. The three additions all use `[propext, Classical.choice, Quot.sound]`.
+
+| Lean declaration | Provenance | Checked mathematical scope |
+|---|---|---|
+| HistoricalMath.geometricPairCountOn | H001,H003,N050,N056 | Counts pairs of a subset by its intersections with the actual line traces of its ambient set. |
+| HistoricalMath.ordinaryCount_twoClasses | N044,N045,N056 | Counts the distinct ordinary lines of two disjoint finite coordinate sets with at most two points of each class on every line. No line-pair total is an input. |
+| HistoricalMath.missingLevel_unique | N057 | In the closed unit square away from its center, at most one of six specified levels is hit when c>1. The derivation of the octagon and its list of singleton lines remains a paper proof. |
+
+Historical admissibility and originality of the full arguments await independent assessment.

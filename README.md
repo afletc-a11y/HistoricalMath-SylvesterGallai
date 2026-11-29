@@ -21,4 +21,4 @@ The paper argument colors moving ordinates to force an even line. A different co
 | 11. Generalizations | [PROOF.md](PROOF.md), especially D, F, G and H |
 | 12. Outstanding cases and handoff | [STATUS.md](STATUS.md) |
 
-[Latest verified mathematical source and run](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46249733070). Exact declaration status and SHA appear in the verification record.
+[Latest verified mathematical source and run](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46250716508). Exact declaration status and SHA appear in the verification record.
