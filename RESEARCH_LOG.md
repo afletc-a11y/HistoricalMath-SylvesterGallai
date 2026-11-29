@@ -154,3 +154,7 @@ The earlier short-diagonal budget allowed every finite nonshort witness four cho
 ## 29 November · Move the color-class proof inside the Lean boundary
 
 Run 46249733070 verified geometricPairCount and the actual ordinary-line conclusion for n≡2 mod 3 under the at-most-four cap. Reuse the pair map on subsets to derive the color totals of the two-class argument from coordinate incidences, rather than assuming them. This formal step applies at arbitrary sizes.
+
+## 29 November · Boundary witnesses cannot cheaply repair the normalized octagon
+
+For an octagon with four marked directions there is a difference between boundary and interior nonvertices: a boundary nonvertex yields zero new hull chords. At twenty-one, removing four of them would reproduce all the vertex-chord equalities from seventeen. Examine the forced core independently of whether its other pairs are covered by the added boundary points. The singleton lines through the center and the four short-diagonal crossings give a possible obstruction.
