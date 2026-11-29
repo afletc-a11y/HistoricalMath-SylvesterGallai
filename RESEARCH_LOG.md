@@ -170,3 +170,5 @@ The first complete three- and two-boundary searches found no residual grouping. 
 The direction tuples in the octagon search only use parallel matchings individually. Couple them before assigning the interior marks: form the four opposite-vertex midpoints and trace what a full direction does to consecutive differences. This can force central symmetry even when the center is unmarked.
 
 Inspected job 141310465809. The two- and three-boundary branches have zero compatible residual groups. Applying their common e≤1 conclusion to every four-point base excludes a point incident to six four-point lines. The midpoint argument separately forces central symmetry whenever two different marked directions both pair all eight vertices.
+
+For e=0 and e=1, a chord-only branch leaves many filled assignments that cannot supply even one companion for a residual direction. Use the level order to find where each such direction can enter a vertex's cone, then branch on the tighter of an unmet chord and a missing possible companion. Preserve the earlier checker as the final residual group test.
