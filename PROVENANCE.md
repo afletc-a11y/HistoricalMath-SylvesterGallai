@@ -9,3 +9,5 @@
 | I001 | Pinned Lean and Mathlib, ordinary logic and arithmetic tactics, GitHub Actions and kernel auditing. Modern verification infrastructure. |
 
 R1 and R2 were written before the unrestricted audit. Their inclusion follows inspection of the actual proofs. Earliest occurrence and independent historical certification are open.
+
+R2 Lean translation: the coordinate test for three incident points is a routine expansion of the line equation. The determinant identity for three points on a line reuses elementary algebra from the earlier project. R2 counts ordered pairs, so its two sides are already doubled and need no division. Finite summation by fibers implements grouping.

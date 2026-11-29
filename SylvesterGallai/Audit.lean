@@ -24,3 +24,6 @@ elab "#research_deps " n:ident : command => do
 #research_deps HistoricalMath.level_zero_on_spoke
 #print axioms HistoricalMath.ordinarySpoke
 #research_deps HistoricalMath.ordinarySpoke
+
+#print axioms HistoricalMath.outsidePairBudget
+#research_deps HistoricalMath.outsidePairBudget

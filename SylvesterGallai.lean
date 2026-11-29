@@ -1,1 +1,2 @@
 import SylvesterGallai.Main
+import SylvesterGallai.OutsidePairs
