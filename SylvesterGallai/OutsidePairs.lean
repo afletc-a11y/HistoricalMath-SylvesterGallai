@@ -99,7 +99,7 @@ theorem outsidePairBudget (s : Finset Point) (l : Line) (no : ¬ ∃ m, Ordinary
       by_cases e : r = b
       · exact Or.inl e
       · have off : ¬On l r := fun hrl => (out p hp).2
-          (level_zero_on_spoke l p r b e.symm hrl (base b hb).2 (by rwa [← areaCycle b p r]))
+          (level_zero_on_spoke l p r b (Ne.symm e) hrl (base b hb).2 (by rwa [← areaCycle b p r]))
         have mem : r ∈ group o b p := Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨hr,off⟩,h⟩
         exact Or.inr (Finset.card_le_one.mp (by omega : (group o b p).card ≤ 1) r mem p (own b p hp))
     · rintro (rfl | rfl) <;> simp [area,mul_comm]
@@ -156,7 +156,7 @@ theorem outsidePairBudget (s : Finset Point) (l : Line) (no : ¬ ∃ m, Ordinary
     have mb : On m b := (on_through _ _ _ _).mpr (by rwa [← areaCycle b p q])
     have mc : On m c := (on_through _ _ _ _).mpr (by rwa [← areaCycle c p q])
     have mp : On m p := (on_through _ _ _ _).mpr (by simp [area])
-    exact (out p hp).2 (level_zero_on_spoke l p b c hbc.symm
+    exact (out p hp).2 (level_zero_on_spoke l p b c (Ne.symm hbc)
       (base b hb).2 (base c hc).2 (areaOfOn m p b c mp mb mc))
   have supply (p) (hp : p ∈ o) : (∑ b ∈ B, countAt b p) ≤ o.card-1 := by
     calc
