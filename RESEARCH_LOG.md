@@ -134,3 +134,7 @@ On commit afe6dfd the exhaustive search visited 44,961,585 nodes, retained 882,0
 ## Continuation, entry 39 · Stability of the two-color count
 
 An occasional collinear triple in a color class can be charged explicitly. The factor six is attained by a monochromatic line of three points. Check whether random balanced coloring automatically attains the resulting criterion. In an abstract system with exactly three points on every determined line it gives equality, so a general proof by this route needs information beyond constant pair multiplicity.
+
+## 29 November · Recover the nineteen-point outcome, then test arithmetic at twenty
+
+Re-read the source and job 141064495023. The nineteen-point run on d145ae65645c09a6539bf8de5bc25af875e82687 left 72 assignments admitting abstract line partitions and zero admitting all four projection orders. The handoff still displayed the earlier fifteen-point result when this turn began. Register a pair-count congruence to check whether twenty requires a larger search at all.
