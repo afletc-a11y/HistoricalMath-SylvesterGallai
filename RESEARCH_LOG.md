@@ -172,3 +172,5 @@ The direction tuples in the octagon search only use parallel matchings individua
 Inspected job 141310465809. The two- and three-boundary branches have zero compatible residual groups. Applying their common e≤1 conclusion to every four-point base excludes a point incident to six four-point lines. The midpoint argument separately forces central symmetry whenever two different marked directions both pair all eight vertices.
 
 For e=0 and e=1, a chord-only branch leaves many filled assignments that cannot supply even one companion for a residual direction. Use the level order to find where each such direction can enter a vertex's cone, then branch on the tighter of an unmet chord and a missing possible companion. Preserve the earlier checker as the final residual group test.
+
+While the last octagon branches run, investigate the first five-point base independently. At n=22,h=10 equality in the coarse short-diagonal budget would require two distinct perfect finite witnesses. At n=23 seek a sharper demand using chord distances separately.
