@@ -174,3 +174,7 @@ Inspected job 141310465809. The two- and three-boundary branches have zero compa
 For e=0 and e=1, a chord-only branch leaves many filled assignments that cannot supply even one companion for a residual direction. Use the level order to find where each such direction can enter a vertex's cone, then branch on the tighter of an unmet chord and a missing possible companion. Preserve the earlier checker as the final residual group test.
 
 While the last octagon branches run, investigate the first five-point base independently. At n=22,h=10 equality in the coarse short-diagonal budget would require two distinct perfect finite witnesses. At n=23 seek a sharper demand using chord distances separately.
+
+## Historical review checkpoint
+
+N062–N063 were registered before the user supplied the external audit. Work on those branches was exploratory and no new remote verification result is claimed for them. The session then switched to an unrestricted literature assessment and read post-cutoff target proofs. Treat this context as exposed for future discovery. The new handoff records the method identifiers and affected results. The detailed comparisons belong to the auditor record.
