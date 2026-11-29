@@ -1,6 +1,6 @@
-# Short diagonals, reciprocal weights, and the cases through eighteen
+# Ordinary lines through twenty points and restrictions at twenty-one
 
-The human argument extends the ordinary-line conclusion from fifteen through seventeen points. Eighteen follows from the same geometric reductions and an exhaustive finite incidence calculation in §5. Section 6 gives a bound for arbitrary set sizes.
+The paper arguments cover sizes through seventeen and size twenty. The cases of eighteen and nineteen use the finite calculations in §§5 and 10. Sections 6–7 and 11–13 also give results without a bound on set size.
 
 ## 1. A chord can have few companions through the same point
 
@@ -134,3 +134,15 @@ For a k-point base in a putative ordinary-free set, let h≥5 be the number of e
 **C(h,2) ≤ m(n−h) − (m−1)(h−2k) − (m−2)⌈h/2⌉.**
 
 At twenty-one, the harmonic bound still excludes k≥5. An even line of four points exists. The earlier coarse bound excludes h=10 (supply 40<45) and h=11 (supply 32<55), and h≤11 by part H. For h=9 the new estimate gives 4·12−3·1−2·5=35<36. Only h=8 survives, with four base directions and nine finite nonvertices. At a vertex up to six witnesses may remain after placing the seven hull chords. Six can split as 3+3 or 2+2+2. The nineteen-point checker does not cover these patterns. The unrestricted proof and the octagonal twenty-one-point branch remain unresolved here.
+
+## 15. Six ordinary lines in the extremal octagon
+
+Let e count the nine finite nonvertices lying on the boundary in §14. Each belongs to just one hull chord, an edge already covered by its marked direction. Removing all e leaves every hull chord covered. If e≥4, at most five finite witnesses remain. With four directions and at most four finite witnesses, §2's deficit argument gives capacity at most 16+13−4=25<28. With five finite witnesses its equality argument forces all four full direction matchings, a perfect center and four short-diagonal crossings. The coordinate argument in §3 only used these chord incidences. In particular it still applies when the other pairs of the reduced set need not be covered.
+
+In §3's original, unscaled coordinates put X=x+y and Y=t(x−y), an invertible linear map since 0<t<1. The first four vertices become (1,t), (1,−t), (t,−1), (−t,−1); the other four are their negatives. The four marked directions are horizontal, vertical and the two slopes ±1. The center is (0,0). The crossings C,D,−C,−D become the four points (±s,±s), where s=bt=(1+t²)/2. The entire hull lies in the closed square |X|,|Y|≤1.
+
+Write c=2s=1+t². Each of the six lines
+`X=0, Y=0, X+Y=c, X+Y=−c, X−Y=c, X−Y=−c`
+contains exactly one finite core point. The axes contain only the center. Each diagonal level contains one crossing. At the vertices the possible absolute sums or differences are 1−t and 1+t, strictly below and above c respectively. Each line also contains its marked direction, so each is ordinary in the projective core.
+
+A point of the square distinct from the center can hit at most one of these six lines. A diagonal meets either axis at a coordinate of absolute value c>1. Two of the same diagonal direction are parallel. Where diagonals of opposite directions meet, one coordinate has absolute value c. The only intersection left is that of the axes at the center, which is already marked. Each additional finite mark therefore eliminates at most one of the six ordinary lines. In particular the four removed marks cannot eliminate them all. This proves **e≤3** at twenty-one. It also shows that adjoining j≤5 further finite marks within this hull leaves at least 6−j ordinary lines of the core, with the four base marks fixed. The coordinate separation step is the Lean declaration `missingLevel_unique` (N057).
