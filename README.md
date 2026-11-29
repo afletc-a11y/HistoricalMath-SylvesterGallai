@@ -2,7 +2,7 @@
 
 **Target.** Every finite noncollinear real point set determines an ordinary line, meaning one containing exactly two marked points. The cutoff for imported mathematics is 31 December 1895.
 
-**Outcome.** This investigation proves the target on paper for every set of at most **15 points**, and more generally when some line contains k≥3 points and n≤4k−1. It gives a separate end-to-end Lean proof for a base containing at least half the points. The unrestricted theorem was not proved in this experiment. Literature originality and cutoff admissibility of the proof architecture await independent review.
+**Outcome.** The ordinary-line conclusion is established through **20 points** in this experiment. Through 17 there are paper proofs. The proofs for 18 and 19 use finite exhaustive computations. Twenty follows from a pair congruence and the rich-line bound. For arbitrary sizes, the results cover noncollinear subsets of a real cubic, a union of five lines, and sets partitionable into two classes with no collinear triple in either. The unrestricted target and the independent originality audit remain open. [Continuation and proofs](CONTINUATION.md) · [Current handoff](STATUS.md).
 
 The paper argument colors moving ordinates to force an even line. A different construction sends a chosen line to infinity and counts first supporting edges, then vertex chords, of the polygon formed by the remaining points. The limiting equality would require two different centers of the same opposite-vertex chords. The proof treats coincident directions, points on a hull edge and an apex lying in the configuration explicitly.
 
@@ -21,4 +21,4 @@ The paper argument colors moving ordinates to force an even line. A different co
 | 11. Generalizations | [PROOF.md](PROOF.md), especially D, F, G and H |
 | 12. Outstanding cases and handoff | [STATUS.md](STATUS.md) |
 
-[Latest verified mathematical source and run](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46131334473). Exact declaration status and SHA appear in the verification record.
+[Latest verified mathematical source and run](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46249733070). Exact declaration status and SHA appear in the verification record.

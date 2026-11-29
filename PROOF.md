@@ -2,7 +2,7 @@
 
 ## 1. Executive summary
 
-The unrestricted target remains open in this experiment. The paper proof reaches every set of at most **15 points**, and every set having a k-point line with k≥3 and n≤4k−1. It combines a coloring that forces an even line with a separate bound obtained from the exterior convex hull. Lean verifies a geometric ordinary-spoke theorem for bases containing at least half the points. VERIFICATION.md lists the other formalized components.
+Parts A–I record the first stage through fifteen points. The [continuation](CONTINUATION.md) gives the results through twenty, the harmonic rich-line bound and unbounded special cases. The full target remains open in this experiment. Verification levels and the latest remote build are in [STATUS.md](STATUS.md) and [VERIFICATION.md](VERIFICATION.md).
 
 ## 2. Target and conventions
 
@@ -78,7 +78,7 @@ At an interior C, any two hull vertices collinear with C must be on opposite ray
 
 Consequently a finite noncollinear real set with a k-point line, k≥3, has an ordinary line whenever **n≤4k−1**. Part B ensures that any hypothetical ordinary-free set has an even line of size k≥4. The full ordinary-line conclusion follows for **all n≤15**. The conditional result remains meaningful for arbitrarily large sets.
 
-### I. First unresolved boundary (N024)
+### I. Original sixteen-point boundary (N024)
 In any polygon with h even and h≥4, the argument about rays in H shows at most one finite nonvertex covers h/2 distinct vertex pairs. All others cover at most h/2−1 each. At n=16 a hypothetical ordinary-free set has a four-point line by B and H (a larger one would already force an ordinary line). Choosing it as base gives 8≤h≤8, four marked directions and four finite nonvertices. There are 28 vertex pairs. The available capacity is at most 29 if a perfect finite center exists, or 28 otherwise. This local budget leaves a gap. No realization of this hypothetical incidence pattern is claimed.
 
 ## An explicit limit of the coloring certificate (N012–N013)

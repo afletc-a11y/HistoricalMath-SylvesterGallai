@@ -44,3 +44,18 @@ Both the build and the separate audit command exited successfully. The run artif
 Use the pinned files in the repository. The maintained workflow sets up Lean using the pinned official lean-action, obtains Mathlib's compiled cache, runs `lake build`, and then runs `lake env lean SylvesterGallai/Audit.lean`. The explicit lock file pins Mathlib and its transitive packages. Verification runs trigger on Lean and configuration changes; documentation-only commits preserve the verified code without consuming another CI run.
 
 Timestamp-stripped copies of the final job’s build output and full declaration/axiom output are also retained under [verification/566d415](verification/566d415/) for durable review after the Actions artifact expires.
+
+## Continuation verification through the pair congruence
+
+| Revision and remote run | Observed scope |
+|---|---|
+| d0bd2056329d291fa1b8c1e6c3f128388e783ec0 · [46132689318](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46132689318) | Normalized octagon and deficit declarations passed. |
+| b8c7cb84cec8f64bef7dbdc47de45388cd544c86 · [46171926539](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46171926539) | Reciprocal-weight declarations passed. Both eighteen-point traversals reached 1,944 fully covered assignments and zero compatible assignments. |
+| afe6dfdec584ae5014be8faf149151c756650911 · [46172192840](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46172192840) | Nineteen-point pair partitions produced 72 abstractly feasible assignments. |
+| 9d0738bd1acb59016daaf13dc659a5c431b06739 · [46172454003](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46172454003) | Two-class conditional integer identity passed. |
+| d145ae65645c09a6539bf8de5bc25af875e82687 · [46172715926](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46172715926) | Eighteen Lean declarations passed. All 72 nineteen-point candidates failed projection order. Finite searches use separate JavaScript computations. [Artifact](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46172715926/artifacts/15274731258). |
+| b6cf0d8d9ce134a74bce93143db70da26d2da1b8 · [46249733070](https://github.com/afletc-a11y/HistoricalMath-SylvesterGallai/actions/runs/46249733070) | Complete project build and audit passed, including the geometric pair partition and mod-three theorem. Both finite searches reproduced their results. |
+
+For each addition below the prefix is HistoricalMath. All eight Octagon declarations were audited at d145ae65645c09a6539bf8de5bc25af875e82687 with [propext, Classical.choice, Quot.sound]. They are octagonOthers_avoid, octagonSingleton (N031), shortDiagonalBudget, sixteenCapacityImpossible, seventeenCapacityEquality (N028–N030), finiteWitnessWeight, harmonicDemand (N036), and twoClassOrdinaryIdentity (N045). The first two concern the normalized coordinates; the corresponding real-plane reductions are on paper.
+
+Run 46249733070, job 141304997986, checked on_line_iff_area, pairTrace_eq_base, pair_has_line, ordinary_of_card_two, geometricPairCount, choose_two_not_dvd_three and ordinary_of_mod_three_of_atMostFour (H001,H003,N050). All except choose_two_not_dvd_three reported [propext, Classical.choice, Quot.sound]; that arithmetic lemma reported [propext, Quot.sound]. The last declaration starts with an actual finite set of real coordinate points, its size residue, and an actual line occupancy bound, and returns a line with the project's Ordinary predicate. No pair-count identity is assumed by its caller. The geometric proof of the four-point cap at twenty remains informal.
