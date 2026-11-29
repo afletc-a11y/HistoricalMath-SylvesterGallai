@@ -142,3 +142,7 @@ Re-read the source and job 141064495023. The nineteen-point run on d145ae65645c0
 ## 29 November · From a cardinality to an unbounded line-cover class
 
 The twenty-point pair congruence eliminates even the abstract three/four line populations. Now consider an arbitrary cover by five lines. Each base in that cover has at most eight outsider hull vertices, regardless of the total number of marks. This offers a separate route to a uniform bound in terms of the number of covering lines.
+
+## 29 November · A less expensive branch at twenty-one
+
+A four-point base is forced: k≥5 contradicts the harmonic inequality already at k=5. The short-diagonal bound leaves h=8 or 9. At h=9 at least five of eight finite witnesses must cover short diagonals, and can cover at most two chords each. This leaves at most two spare incidences above total demand. Test this branch separately. Do not apply the nine-vertex test to the eight-vertex case.
