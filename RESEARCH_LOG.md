@@ -146,3 +146,7 @@ The twenty-point pair congruence eliminates even the abstract three/four line po
 ## 29 November · A less expensive branch at twenty-one
 
 A four-point base is forced: k≥5 contradicts the harmonic inequality already at k=5. The short-diagonal bound leaves h=8 or 9. At h=9 at least five of eight finite witnesses must cover short diagonals, and can cover at most two chords each. This leaves at most two spare incidences above total demand. Test this branch separately. Do not apply the nine-vertex test to the eight-vertex case.
+
+## 29 November · The ninth edge removes the last slack
+
+The earlier short-diagonal budget allowed every finite nonshort witness four chords at h=9. One must be on the unsupported ninth hull edge. It supplies only one chord, and it cannot help with a short diagonal. This costs three units against only two spare. Thus h=9 fails universally in the twenty-one-point branch, with no enumeration. The strengthened inequality also applies to other h and k.
