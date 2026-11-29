@@ -1,3 +1,1 @@
-import SylvesterGallai.Octagon
-import SylvesterGallai.PairCount
-import SylvesterGallai.ColoredPairs
+import SylvesterGallai.Main

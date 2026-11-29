@@ -1,4 +1,5 @@
-import SylvesterGallai.Constructions
+import SylvesterGallai.Foundations
+import Mathlib.Tactic.Ring
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.LinearCombination
 
