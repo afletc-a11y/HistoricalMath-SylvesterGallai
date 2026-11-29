@@ -178,3 +178,5 @@ While the last octagon branches run, investigate the first five-point base indep
 ## Historical review checkpoint
 
 N062–N063 were registered before the user supplied the external audit. Work on those branches was exploratory and no new remote verification result is claimed for them. The session then switched to an unrestricted literature assessment and read post-cutoff target proofs. Treat this context as exposed for future discovery. The new handoff records the method identifiers and affected results. The detailed comparisons belong to the auditor record.
+
+At restart the previous results, including the late incomplete computational work, are preserved on the archive branch with an auditor-facing inventory. Only N014 and the previously written N017 are selected for the first active proof file. Their recorded mathematical dependencies are H001 and H003, with N014 also listed for N017.
