@@ -27,3 +27,10 @@ elab "#research_deps " n:ident : command => do
 
 #print axioms HistoricalMath.outsidePairBudget
 #research_deps HistoricalMath.outsidePairBudget
+
+#print axioms HistoricalMath.ParallelRows.mem_ordinaryPairs
+#research_deps HistoricalMath.ParallelRows.mem_ordinaryPairs
+#print axioms HistoricalMath.ParallelRows.rowPairBound
+#research_deps HistoricalMath.ParallelRows.rowPairBound
+#print axioms HistoricalMath.ParallelRows.threeRowOrdinaryBound
+#research_deps HistoricalMath.ParallelRows.threeRowOrdinaryBound
