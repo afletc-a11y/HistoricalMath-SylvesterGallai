@@ -34,3 +34,8 @@ elab "#research_deps " n:ident : command => do
 #research_deps HistoricalMath.ParallelRows.rowPairBound
 #print axioms HistoricalMath.ParallelRows.threeRowOrdinaryBound
 #research_deps HistoricalMath.ParallelRows.threeRowOrdinaryBound
+
+#print axioms HistoricalMath.ParallelRows.mem_surviving_iff_ordinary
+#research_deps HistoricalMath.ParallelRows.mem_surviving_iff_ordinary
+#print axioms HistoricalMath.ParallelRows.twoRowOrdinaryBound
+#research_deps HistoricalMath.ParallelRows.twoRowOrdinaryBound

@@ -1,3 +1,4 @@
 import SylvesterGallai.Main
 import SylvesterGallai.OutsidePairs
 import SylvesterGallai.ParallelRows
+import SylvesterGallai.TwoRows
