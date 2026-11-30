@@ -1,7 +1,7 @@
 name: Lean verification
 on:
   push:
-    branches: [main]
+    branches: [main, 'discovery/three-parallel-lines']
     paths:
       - '**.lean'
       - 'lean-toolchain'
